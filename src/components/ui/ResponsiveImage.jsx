@@ -1,26 +1,19 @@
 /**
  * ResponsiveImage Component
- * Serves responsive images with optional mobile source and safe fallback support.
- * 
- * @param {string} src - Desktop/default image path
- * @param {string} mobileSrc - Optional mobile-optimized image path
- * @param {string} fallbackSrc - Optional fallback source if src fails
- * @param {string} alt - Image alt text
- * @param {string} className - Tailwind classes
- * @param {string} sizes - Sizes attribute for responsive images
- * @param {boolean} priority - If true, uses eager loading (for Hero/LCP)
- * @param {object} style - Inline styles
+ * Serves responsive images with AVIF + WebP sources, optional mobile source, and safe fallback support.
  */
 
 import { useEffect, useState } from 'react'
 
 export default function ResponsiveImage({
     src,
+    avifSrc,
     mobileSrc,
+    mobileAvifSrc,
     fallbackSrc,
     alt = '',
     className = '',
-    sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
+    sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
     priority = false,
     style = {},
     ...props
@@ -38,7 +31,14 @@ export default function ResponsiveImage({
 
     return (
         <picture>
-            {/* Mobile: Serve optimized images for screens <= 768px */}
+            {mobileAvifSrc && (
+                <source
+                    media="(max-width: 768px)"
+                    type="image/avif"
+                    srcSet={mobileAvifSrc}
+                />
+            )}
+
             {finalMobileSrc && (
                 <source
                     media="(max-width: 768px)"
@@ -46,7 +46,13 @@ export default function ResponsiveImage({
                 />
             )}
 
-            {/* Desktop: Fallback to original high-quality image */}
+            {avifSrc && (
+                <source
+                    type="image/avif"
+                    srcSet={avifSrc}
+                />
+            )}
+
             <img
                 src={activeSrc}
                 alt={alt}

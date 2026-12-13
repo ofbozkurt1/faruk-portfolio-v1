@@ -162,6 +162,7 @@ const ProjectCard = memo(function ProjectCard({
                             >
                                 <ResponsiveImage
                                     src={loadMedia ? src : BLANK_IMAGE_SRC}
+                                    avifSrc={loadMedia ? imageData.avifSrc : undefined}
                                     alt={`${translatedTitle} - ${originalIndex + 1}`}
                                     className={cn(
                                         "w-full h-full select-none pointer-events-none md:pointer-events-auto",
@@ -244,10 +245,10 @@ const ProjectCard = memo(function ProjectCard({
                                         <div className="flex-shrink-0 relative w-14 h-14 flex items-center justify-center">
                                             <svg className={cn("absolute inset-0 w-14 h-14", !prefersReducedMotion && "animate-[spin_8s_linear_infinite]")} viewBox="0 0 100 100">
                                                 <defs>
-                                                    <path id="circlePath" d="M 50,50 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" />
+                                                    <path id={`circlePath-${id}`} d="M 50,50 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" />
                                                 </defs>
                                                 <text className="fill-white/50" style={{ fontSize: '9px', letterSpacing: '0.12em', fontWeight: 500 }}>
-                                                    <textPath href="#circlePath">
+                                                    <textPath href={`#circlePath-${id}`}>
                                                         {t('portfolio.exploreSpin', 'PROJEYİ · İNCELE · PROJEYİ · İNCELE ·')}
                                                     </textPath>
                                                 </text>

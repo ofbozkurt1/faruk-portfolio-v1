@@ -91,25 +91,23 @@
         "workLabel": "Video Project",
         "holdToWatch": "HOLD · WATCH FULL · HOLD ·",
         "videos": {
-            "video01": "Event",
-            "video02": "Preschool",
-            "video03": "Social Media",
-            "video04": "Content",
-            "video05": "Real Estate",
-            "video06": "Motion",
-            "video07": "Venue",
-            "video08": "Video Edit",
-            "video09": "Commercial Property",
-            "video10": "Brand Promotion",
-            "video11": "Video Edit",
-            "video12": "Product",
-            "video13": "Corporate",
-            "video14": "Video Edit",
-            "video15": "Event",
-            "video16": "Video Edit",
-            "video17": "Motion",
-            "video18": "Video Edit",
-            "video19": "Real Estate"
+            "export01": "Event",
+            "export02": "Brand Promotion",
+            "export03": "Venue",
+            "export05": "Corporate",
+            "export06": "Commercial Property",
+            "export07": "Event",
+            "export08": "Motion",
+            "export09": "Motion",
+            "export10": "Commercial & Residential",
+            "export11": "Preschool",
+            "export12": "Product",
+            "export13": "Video Edit",
+            "export14": "Video Edit",
+            "export15": "Social Media",
+            "export16": "Video Edit",
+            "export17": "Video Edit",
+            "export18": "Video Edit"
         },
         "categories": {
             "hype": {
@@ -240,37 +238,13 @@
             "deliverables": "Social Media Designs",
             "description": "A visual concept blending traditional dessert culture with digital aesthetics. Appetizing and professional social media designs strengthening the flavor perception of baklava and syrup desserts."
         },
-        "akdenizetkinlik": {
-            "title": "Akdeniz Events",
-            "year": "2025",
-            "category": "Social Media - Brand Identity",
-            "role": "Visual Content Design",
-            "deliverables": "Logo, Social Media Designs",
-            "description": "Holistic brand identity work capturing the rhythm of the entertainment world. Vibrant and impressive social media designs tailored to every event concept from concerts to parties."
-        },
-        "tırnaktrend": {
-            "title": "Tırnak Trend",
+        "luna-mobilya": {
+            "title": "Luna Mobilya",
             "year": "2025",
             "category": "Social Media",
-            "role": "Visual Content Design",
-            "deliverables": "Social Media Designs",
-            "description": "Campaign visuals making a difference in the beauty sector, focused on customer acquisition. Conversion-oriented social media ad designs highlighting nail art services and offers."
-        },
-        "bbstransfer": {
-            "title": "BBS Transfer",
-            "year": "2025",
-            "category": "Social Media",
-            "role": "Visual Content Design",
-            "deliverables": "Social Media Designs",
-            "description": "Aesthetic editing carrying the luxury transport experience offered by BBS Transfer to the digital showcase. Target audience-focused social media designs prioritizing passenger comfort and safety."
-        },
-        "kumrualtı": {
-            "title": "Kumrualtı",
-            "year": "2025",
-            "category": "Social Media",
-            "role": "Visual Content Design",
-            "deliverables": "Social Media Designs",
-            "description": "Appetizing content creation carrying Kumrualtı's unique street flavors to the digital showcase. Sincere and eye-catching social media designs that make the target audience hungry."
+            "role": "Social Design",
+            "deliverables": "Posts",
+            "description": "Furniture-focused social media visuals for Luna Mobilya. Warm, elegant and product-led creatives designed for digital showcase use."
         }
     }
 }

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import Lenis from '@studio-freight/lenis'
 import { lazy, Suspense } from 'react'
-import { useTranslation } from 'react-i18next'
 import { Hero } from './features/hero'
 import StackView from './features/portfolio/StackView'
 import PortfolioBentoHub from './features/portfolio/PortfolioBentoHub'
@@ -58,7 +57,6 @@ function DeferredSectionMount({
 }
 
 function App() {
-    const { t } = useTranslation()
     const prefersReducedMotion = usePrefersReducedMotion()
     const [selectedProject, setSelectedProject] = useState(null)
     const [lenis, setLenis] = useState(null)

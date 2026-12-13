@@ -8,73 +8,7 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { usePrefersReducedMotion, useIsMobileViewport } from '../../hooks'
-
-const MOTION_VIDEOS = [
-    {
-        id: 1,
-        title: 'Moonla',
-        sub: 'SaaS Tanıtım',
-        tag: 'Animasyon',
-        featured: true,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450374/Moonla_1080_1_mv6j2b.webm',
-    },
-    {
-        id: 2,
-        title: 'Maprix — Rank Tracker',
-        sub: 'Ürün Tanıtımı',
-        tag: 'UI Motion',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450422/Maprix_Rank_Tracker_Video_4K_4_wte1l2.webm',
-    },
-    {
-        id: 3,
-        title: 'Kinetik Tipografi',
-        sub: 'Brand Film',
-        tag: '2D Animasyon',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450374/2_h4vhjm.webm',
-    },
-    {
-        id: 4,
-        title: 'Dinamik Arayüz',
-        sub: 'UI / UX Motion',
-        tag: 'Ürün Görsel',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450362/q3_1_fflfyh.webm',
-    },
-    {
-        id: 5,
-        title: 'Maprix — Yorum Stüdyosu',
-        sub: 'Özellik Tanıtımı',
-        tag: 'UI Motion',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450404/Maprix_Yorum_St%C3%BCdyosu_Video_F1_4K_1_sci5wo.webm',
-    },
-    {
-        id: 6,
-        title: 'Geçiş & Efektler',
-        sub: 'Kompozisyon',
-        tag: 'Motion Fx',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450365/3_u5m6nb.webm',
-    },
-    {
-        id: 7,
-        title: 'Logo & Marka',
-        sub: 'Intro Animasyonu',
-        tag: 'Brand Motion',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450367/1_afikf7.webm',
-    },
-    {
-        id: 8,
-        title: 'Maprix — Profil Analizi',
-        sub: 'Veri Görselleştirme',
-        tag: 'Data Motion',
-        featured: false,
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450393/Maprix_Profil_Analizi_Video_F1_4K_1_jdg4tm.webm',
-    },
-]
+import { MOTION_DESIGN_VIDEOS } from '../../data/mediaCatalog'
 
 const MotionCard = memo(function MotionCard({ item, index, isMobileViewport }) {
     const videoRef = useRef(null)
@@ -118,6 +52,7 @@ const MotionCard = memo(function MotionCard({ item, index, isMobileViewport }) {
                 <video
                     ref={videoRef}
                     src={isLoaded ? item.src : undefined}
+                    poster={item.poster}
                     muted
                     loop
                     playsInline
@@ -157,13 +92,16 @@ const MotionCard = memo(function MotionCard({ item, index, isMobileViewport }) {
 export default function MotionDesignShowcase() {
     const isMobileViewport = useIsMobileViewport()
 
-    const row1 = MOTION_VIDEOS.slice(0, 4)
-    const row2 = MOTION_VIDEOS.slice(4, 8)
+    const row1 = MOTION_DESIGN_VIDEOS.slice(0, 4)
+    const row2 = MOTION_DESIGN_VIDEOS.slice(4, 8)
 
     return (
         <section id="motion-design" className="relative w-full py-16 md:py-28 overflow-hidden">
             {/* Subtle ambient bg glow */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-purple-900/10 blur-[120px] rounded-full pointer-events-none" />
+            <div
+                className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full pointer-events-none"
+                style={{ background: 'radial-gradient(ellipse at center, rgba(147, 51, 234, 0.12) 0%, transparent 70%)' }}
+            />
 
             <div className="relative mx-auto max-w-7xl px-4 md:px-8">
 
@@ -209,7 +147,7 @@ export default function MotionDesignShowcase() {
                 {/* Grid — Desktop: 2 rows of 4; Mobile: single scrollable row */}
                 {isMobileViewport ? (
                     <div className="flex gap-3 overflow-x-auto -mx-4 px-4 pb-4 snap-x snap-mandatory scroll-smooth touch-pan-x">
-                        {MOTION_VIDEOS.map((item, index) => (
+                        {MOTION_DESIGN_VIDEOS.map((item, index) => (
                             <MotionCard
                                 key={item.id}
                                 item={item}

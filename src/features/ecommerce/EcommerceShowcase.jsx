@@ -1,92 +1,16 @@
 ﻿import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getAdaptiveRootMargin, useAutoSnapCarousel, useIsMobileViewport, useNearViewport, usePrefersReducedMotion } from '../../hooks'
-import { withCloudinaryImageTransform } from '../../utils/cloudinaryImage'
+import { getImageAsset } from '../../config/media'
+import { ECOMMERCE_BRANDS, ECOMMERCE_EXPANDED_ORDER, ECOMMERCE_HERO_ORDER } from '../../data/mediaCatalog'
 import { lockBodyScroll } from '../../utils/scrollLock'
 
 const BLANK_IMAGE_SRC = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
 
-const BRAND_LABELS = {
-    lynxaskin: 'Lynxa Skin',
-    aurakulaklik: 'Aura Kulakl\u0131k',
-    velorsaat: 'Velor Saat',
-    roxhair: 'Rox Hair',
-    veltortras: 'Veltor Tra\u015f',
-    zayacanta: 'Zaya \u00c7anta',
-}
-
-const BRAND_ASSET_URLS = {
-    lynxaskin: [
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292806/pst3_rejap7.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292809/pst2_anc2bq.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292810/pst1_irg1mk.webp',
-    ],
-    aurakulaklik: [
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292818/pst4_pjuvxa.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292819/pst2_asx3xy.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292820/pst5_tnukwm.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292822/pst1_tokvde.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292822/pst6_cfopbc.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292823/pst3_uxevwo.webp',
-    ],
-    velorsaat: [
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292792/pst4_pzmjhn.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292794/pst1_ixpcec.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292798/pst2_ax8akp.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292798/pst3_yyb5e2.webp',
-    ],
-    roxhair: [
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782294246/pst3_stqoko.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782294252/pst2_hini01.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782294253/pst1_aogkqj.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782294259/pst4_yl4uaq.webp',
-    ],
-    veltortras: [
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292752/pst3_jtke61.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292755/pst1_dnnbuc.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292756/pst2_i9itff.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292770/pst6_yj5d3d.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292777/pst4_mngiyb.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292779/pst5_yd9xr3.webp',
-    ],
-    zayacanta: [
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292694/pst2_jzlsuf.webp',
-        'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292694/pst1_l0e0vg.webp',
-    ],
-}
-
-const HERO_SLIDER_ORDER = [
-    { brand: 'roxhair', src: BRAND_ASSET_URLS.roxhair[3] },
-    { brand: 'zayacanta', src: BRAND_ASSET_URLS.zayacanta[1] },
-    { brand: 'veltortras', src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292755/pst1_dnnbuc.webp' },
-    { brand: 'lynxaskin', src: BRAND_ASSET_URLS.lynxaskin[0] },
-    { brand: 'aurakulaklik', src: BRAND_ASSET_URLS.aurakulaklik[4] },
-    { brand: 'roxhair', src: BRAND_ASSET_URLS.roxhair[1] },
-    { brand: 'lynxaskin', src: BRAND_ASSET_URLS.lynxaskin[1] },
-    { brand: 'velorsaat', src: BRAND_ASSET_URLS.velorsaat[1] },
-    { brand: 'aurakulaklik', src: BRAND_ASSET_URLS.aurakulaklik[1] },
-    { brand: 'veltortras', src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292756/pst2_i9itff.webp' },
-    { brand: 'velorsaat', src: BRAND_ASSET_URLS.velorsaat[0] },
-    { brand: 'veltortras', src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292770/pst6_yj5d3d.webp' },
-    { brand: 'zayacanta', src: BRAND_ASSET_URLS.zayacanta[0] },
-]
-
 const MARQUEE_CARD_WIDTH = 400
 const MARQUEE_GAP = 48
-const MARQUEE_SET_WIDTH = HERO_SLIDER_ORDER.length * (MARQUEE_CARD_WIDTH + MARQUEE_GAP)
+const MARQUEE_SET_WIDTH = ECOMMERCE_HERO_ORDER.length * (MARQUEE_CARD_WIDTH + MARQUEE_GAP)
 
-const EXPANDED_GALLERY_ORDER = [
-    { brand: 'roxhair', files: [BRAND_ASSET_URLS.roxhair[2], BRAND_ASSET_URLS.roxhair[1], BRAND_ASSET_URLS.roxhair[0], BRAND_ASSET_URLS.roxhair[3]] },
-    { brand: 'zayacanta', files: [BRAND_ASSET_URLS.zayacanta[1], BRAND_ASSET_URLS.zayacanta[0]] },
-    { brand: 'veltortras', files: BRAND_ASSET_URLS.veltortras },
-    { brand: 'lynxaskin', files: [BRAND_ASSET_URLS.lynxaskin[2], BRAND_ASSET_URLS.lynxaskin[1], BRAND_ASSET_URLS.lynxaskin[0]] },
-    { brand: 'aurakulaklik', files: [BRAND_ASSET_URLS.aurakulaklik[3], BRAND_ASSET_URLS.aurakulaklik[1], BRAND_ASSET_URLS.aurakulaklik[5], BRAND_ASSET_URLS.aurakulaklik[0], BRAND_ASSET_URLS.aurakulaklik[2], BRAND_ASSET_URLS.aurakulaklik[4]] },
-    { brand: 'velorsaat', files: [BRAND_ASSET_URLS.velorsaat[1], BRAND_ASSET_URLS.velorsaat[2], BRAND_ASSET_URLS.velorsaat[3], BRAND_ASSET_URLS.velorsaat[0]] },
-]
-
-function transformAsset(src) {
-    return withCloudinaryImageTransform(src, ECOMMERCE_IMAGE_TRANSFORM)
-}
 const MARQUEE_STYLE = `
   @keyframes marqueeScroll {
     0%   { transform: translate3d(0, 0, 0); }
@@ -107,16 +31,9 @@ const MARQUEE_STYLE = `
   }
 `
 
-const ECOMMERCE_IMAGE_TRANSFORM = {
-    width: 640,
-    crop: 'limit',
-    quality: 'auto',
-    format: 'auto',
-    dpr: 'auto',
-}
-
 const DeferredImage = memo(function DeferredImage({
     src,
+    avifSrc,
     alt,
     className,
     style,
@@ -133,19 +50,21 @@ const DeferredImage = memo(function DeferredImage({
     })
 
     return (
-        <img
-            ref={ref}
-            src={isNearViewport ? src : BLANK_IMAGE_SRC}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-            fetchPriority={priority ? 'high' : 'low'}
-            width={width}
-            height={height}
-            className={className}
-            style={style}
-            onError={isNearViewport ? onError : undefined}
-        />
+        <picture ref={ref} className="block h-full w-full">
+            {isNearViewport && avifSrc && <source type="image/avif" srcSet={avifSrc} />}
+            <img
+                src={isNearViewport ? src : BLANK_IMAGE_SRC}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+                fetchPriority={priority ? 'high' : 'low'}
+                width={width}
+                height={height}
+                className={className}
+                style={style}
+                onError={isNearViewport ? onError : undefined}
+            />
+        </picture>
     )
 })
 
@@ -157,7 +76,8 @@ const HeroImageCard = memo(function HeroImageCard({ item, index, duplicateKey })
         >
             <DeferredImage
                 src={item.src}
-                alt={`${BRAND_LABELS[item.brand]} - Hero ${index + 1}`}
+                avifSrc={item.avifSrc}
+                alt={`${ECOMMERCE_BRANDS[item.brand].label} - Hero ${index + 1}`}
                 priority={duplicateKey === 'a' && index < 2}
                 className="h-full w-full object-contain transition-transform duration-300 hover:scale-[1.03]"
                 style={{
@@ -174,7 +94,8 @@ const MobileHeroCard = memo(function MobileHeroCard({ item, index }) {
         <article className="aspect-[4/5] w-[82vw] max-w-sm shrink-0 snap-center overflow-hidden rounded-xl border border-white/10 bg-[#080808] shadow-[0_20px_45px_rgba(0,0,0,0.35)]">
             <DeferredImage
                 src={item.src}
-                alt={`${BRAND_LABELS[item.brand]} - Mobil ${index + 1}`}
+                avifSrc={item.avifSrc}
+                alt={`${ECOMMERCE_BRANDS[item.brand].label} - Mobil ${index + 1}`}
                 priority={index < 2}
                 className="h-full w-full object-cover"
             />
@@ -182,16 +103,16 @@ const MobileHeroCard = memo(function MobileHeroCard({ item, index }) {
     )
 })
 
-const ExpandedImageCard = memo(function ExpandedImageCard({ brand, src, onError }) {
-    const fileName = src.split('/').pop() || src
-    const resolvedSrc = transformAsset(src)
+const ExpandedImageCard = memo(function ExpandedImageCard({ brand, basePath, onError }) {
+    const asset = getImageAsset(basePath, 'lg')
 
     return (
         <div className="aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-black/30">
             <DeferredImage
-                src={resolvedSrc}
-                alt={`${BRAND_LABELS[brand]} ${fileName}`}
-                onError={() => onError(brand, src)}
+                src={asset.webp}
+                avifSrc={asset.avif}
+                alt={`${ECOMMERCE_BRANDS[brand].label} ${basePath}`}
+                onError={() => onError(brand, basePath)}
                 className="h-full w-full object-cover"
                 priority={false}
             />
@@ -216,11 +137,15 @@ export default function EcommerceShowcase() {
 
     const heroImages = useMemo(
         () =>
-            HERO_SLIDER_ORDER.map((item, index) => ({
-                id: `${item.brand}-${index}`,
-                brand: item.brand,
-                src: transformAsset(item.src),
-            })),
+            ECOMMERCE_HERO_ORDER.map((item, index) => {
+                const asset = getImageAsset(item.basePath, 'sm')
+                return {
+                    id: `${item.brand}-${index}`,
+                    brand: item.brand,
+                    src: asset.webp,
+                    avifSrc: asset.avif,
+                }
+            }),
         []
     )
 
@@ -268,16 +193,16 @@ export default function EcommerceShowcase() {
     const expandedGroups = useMemo(() => {
         if (!showExpandedGrid) return []
 
-        return EXPANDED_GALLERY_ORDER
+        return ECOMMERCE_EXPANDED_ORDER
             .map((group) => ({
                 ...group,
-                files: group.files.filter((fileName) => !brokenImageKeys.has(`${group.brand}-${fileName}`)),
+                basePaths: group.basePaths.filter((basePath) => !brokenImageKeys.has(`${group.brand}-${basePath}`)),
             }))
-            .filter((group) => group.files.length > 0)
+            .filter((group) => group.basePaths.length > 0)
     }, [brokenImageKeys, showExpandedGrid])
 
-    const handleExpandedImageError = useCallback((brandKey, fileName) => {
-        const key = `${brandKey}-${fileName}`
+    const handleExpandedImageError = useCallback((brandKey, basePath) => {
+        const key = `${brandKey}-${basePath}`
         setBrokenImageKeys((previous) => {
             if (previous.has(key)) return previous
             const next = new Set(previous)
@@ -297,7 +222,7 @@ export default function EcommerceShowcase() {
                         style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3))' }}
                     />
                     <h2 className="text-2xl font-bold tracking-tight text-gray-100 md:text-5xl" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                        {t('ecommerceShowcase.title', 'E-Ticaret GÃ¶rselleri')}
+                        {t('ecommerceShowcase.title', 'Reklam Kreatifleri')}
                     </h2>
                     <div
                         className="h-[1px] w-10 md:w-[60px]"
@@ -305,7 +230,7 @@ export default function EcommerceShowcase() {
                     />
                 </div>
                 <p className="mx-auto mt-2 max-w-2xl text-sm tracking-wide text-gray-500 md:text-base" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                    {t('ecommerceShowcase.description', 'Estetik tasarÄ±mÄ±n, dÃ¶nÃ¼ÅŸÃ¼m odaklÄ± Ã¼rÃ¼n gÃ¶rselleÅŸtirmesiyle buluÅŸtuÄŸu yer.')}
+                    {t('ecommerceShowcase.description', 'Estetik tasarımın, dönüşüm odaklı ürün görselleştirmesiyle buluştuğu yer.')}
                 </p>
             </div>
 
@@ -350,14 +275,14 @@ export default function EcommerceShowcase() {
             )}
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-2 px-4 md:mt-20 md:gap-3 md:px-8">
-                {Object.entries(BRAND_LABELS).map(([brandKey, brandLabel]) => (
+                {Object.entries(ECOMMERCE_BRANDS).map(([brandKey, brand]) => (
                     <button
                         key={brandKey}
                         type="button"
                         className="min-h-[44px] rounded-full border border-white/10 bg-transparent px-4 py-2 text-xs tracking-wide text-gray-400 transition-all duration-300 hover:border-transparent hover:bg-[#f3f4f6] hover:text-[#050505] md:px-5 md:text-sm"
                         style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                     >
-                        {brandLabel}
+                        {brand.label}
                     </button>
                 ))}
             </div>
@@ -369,7 +294,7 @@ export default function EcommerceShowcase() {
                     className="group relative inline-flex min-h-[44px] items-center gap-3 rounded-full border border-white/20 bg-gradient-to-r from-white/10 to-white/5 px-6 py-3 text-xs tracking-[0.08em] text-gray-100 uppercase transition-all duration-300 hover:from-white hover:to-white hover:border-white hover:text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.25)] md:px-9 md:text-sm"
                     style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                 >
-                    {t('ecommerceShowcase.browseMore', 'Daha Fazla Projeye GÃ¶z At')}
+                    {t('ecommerceShowcase.browseMore', 'Daha Fazla Projeye Göz At')}
                     <span className="text-base leading-none transition-transform duration-300 group-hover:translate-x-1">{'\u2192'}</span>
                 </button>
             </div>
@@ -388,7 +313,7 @@ export default function EcommerceShowcase() {
                                     {t('ecommerceShowcase.galleryTitle', 'E-Ticaret Proje Galerisi')}
                                 </h3>
                                 <p className="mt-1 text-xs text-gray-400 md:text-sm" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                                    {t('ecommerceShowcase.gallerySubtitle', 'Marka bazlÄ± tÃ¼m kampanya gÃ¶rselleri')}
+                                    {t('ecommerceShowcase.gallerySubtitle', 'Marka bazlı tüm kampanya görselleri')}
                                 </p>
                             </div>
                             <button
@@ -405,14 +330,14 @@ export default function EcommerceShowcase() {
                             {expandedGroups.map((group) => (
                                 <div key={group.brand}>
                                     <h4 className="mb-4 text-xs tracking-[0.22em] text-gray-300 uppercase md:text-sm" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                                        {BRAND_LABELS[group.brand]}
+                                        {ECOMMERCE_BRANDS[group.brand].label}
                                     </h4>
                                     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
-                                        {group.files.map((src) => (
+                                        {group.basePaths.map((basePath) => (
                                             <ExpandedImageCard
-                                                key={`${group.brand}-${src}`}
+                                                key={`${group.brand}-${basePath}`}
                                                 brand={group.brand}
-                                                src={src}
+                                                basePath={basePath}
                                                 onError={handleExpandedImageError}
                                             />
                                         ))}
@@ -426,4 +351,3 @@ export default function EcommerceShowcase() {
         </section>
     )
 }
-

@@ -1,241 +1,91 @@
 import { useState, useEffect, useRef, memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useTranslation } from 'react-i18next'
-import { usePrefersReducedMotion } from '../../hooks'
-import { withCloudinaryImageTransform } from '../../utils/cloudinaryImage'
+import { useNearViewport, usePrefersReducedMotion } from '../../hooks'
+import { getImageAsset, getVideoAsset } from '../../config/media'
+import {
+    MOTION_DESIGN_VIDEOS,
+    MOTION_POSTER_VIDEOS,
+    VIDEO_EDIT_VIDEOS,
+} from '../../data/mediaCatalog'
 
-// 1. Sol Üst 1: Görsel Proje (2000x2500 - 4:5)
+const imageEntry = (title, tag, basePath) => {
+    const asset = getImageAsset(basePath, 'sm')
+    return { title, tag, type: 'image', src: asset.webp, avifSrc: asset.avif }
+}
+
+const videoEntry = (title, tag, videoAsset) => ({
+    title,
+    tag,
+    type: 'video',
+    src: videoAsset.src,
+    poster: videoAsset.poster,
+})
+
+// 1. Sol Üst 1: Görsel Proje (4:5)
 const VISUAL_PROJECT_POOL_1 = [
-    {
-        title: 'Novastra — Dijital Kimlik',
-        tag: 'Sosyal Medya Grid',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292523/pst1_sa7lh7.webp',
-    },
-    {
-        title: 'Google Yorumlar — Kampanya',
-        tag: 'Reklam Tasarımı',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782291445/pst5_lw5ydh.webp',
-    },
-    {
-        title: 'VivaCar — Otomotiv Görseli',
-        tag: 'Kurumsal İletişim',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292574/pst2_wq83u5.webp',
-    },
+    imageEntry('Novastra — Dijital Kimlik', 'Sosyal Medya Grid', 'projects/novastra/pst1'),
+    imageEntry('Google Yorumlar — Kampanya', 'Reklam Tasarımı', 'projects/googleyorumlar/pst1'),
+    imageEntry('VivaCar — Otomotiv Görseli', 'Kurumsal İletişim', 'projects/vivacar/pst1'),
 ]
 
-// 2. Sol Üst 2: Reklam Kreatifleri (2000x2500 - 4:5)
+// 2. Sol Üst 2: Reklam Kreatifleri (4:5)
 const AD_CREATIVE_POOL_1 = [
-    {
-        title: 'AURA — Premium Kulaklık',
-        tag: 'E-Ticaret Reklamı',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292818/pst4_pjuvxa.webp',
-    },
-    {
-        title: 'Velor — Lüks Saat Kampanyası',
-        tag: 'Lüks Reklam Kreatifi',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292794/pst1_ixpcec.webp',
-    },
-    {
-        title: 'Lynxa Skin — Cilt Bakım',
-        tag: 'Kozmetik Kampanyası',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782292806/pst3_rejap7.webp',
-    },
-    {
-        title: 'Rox Hair — Profesyonel Seri',
-        tag: 'Performans Kreatifi',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782294253/pst1_aogkqj.webp',
-    },
+    imageEntry('AURA — Premium Kulaklık', 'E-Ticaret Reklamı', 'ecommerce/aurakulaklik/pst4'),
+    imageEntry('Velor — Lüks Saat Kampanyası', 'Lüks Reklam Kreatifi', 'ecommerce/velorsaat/pst1'),
+    imageEntry('Lynxa Skin — Cilt Bakım', 'Kozmetik Kampanyası', 'ecommerce/lynxaskin/pst3'),
+    imageEntry('Rox Hair — Profesyonel Seri', 'Performans Kreatifi', 'ecommerce/roxhair/pst1'),
 ]
 
-// 3. Sağ Üst 1: Dikey Video Edit (1080x1920 — 9:16)
-const VERTICAL_VIDEO_EDIT_POOL = [
-    {
-        title: 'Video Edit 01',
-        tag: 'Dinamik Kurgu & Ritim',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450220/Video-Edit-1_lk21eh.webm',
-    },
-    {
-        title: 'Video Edit 02',
-        tag: 'Pacing & Color Grading',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450241/Video-Edit-2_mvq6ha.webm',
-    },
-    {
-        title: 'Video Edit 03',
-        tag: 'Sosyal Medya Reels',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450178/Video-Edit-3_fpd3cf.webm',
-    },
-    {
-        title: 'Video Edit 04',
-        tag: 'Ticari & Tanıtım Kurgusu',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450213/Video-Edit-4_lpvq8x.webm',
-    },
-]
+// 3. Sağ Üst 1: Dikey Video Edit (9:16)
+const VERTICAL_VIDEO_EDIT_POOL = VIDEO_EDIT_VIDEOS.map((item) =>
+    videoEntry(item.sub, item.tag, item)
+)
 
-// 4. Sağ Üst 2: Dik Motion Afiş (1080x1920 — 9:16)
+// 4. Sağ Üst 2: Dik Motion Afiş (9:16)
 const VERTICAL_MOTION_POOL = [
-    {
-        title: 'Fever Party — Gece Kulübü',
-        tag: 'Hareketli Afiş',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1786795456/Fever_Party_Afi%C5%9F_son_0908_kc5ewv.webm',
-    },
-    {
-        title: 'White Party — Sinematik Afiş',
-        tag: 'Festival Key Visual',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1787091869/White_Party_Son_01_Webm_uq3ykr.webm',
-    },
-    {
-        title: 'Yener Çevik — Canlı Konser Afişi',
-        tag: 'Turne Afiş Tasarımı',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782292911/Yener-Cevik_cloud_eulj7c.webm',
-    },
-    {
-        title: 'DJ Aykut — Event Visual',
-        tag: 'Audio Reactive Motion',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782292990/Aykut_ara3dt.webm',
-    },
-    {
-        title: 'Sancak — Turuncu Ay Altında',
-        tag: 'Konser Afişi',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1794791195/Sancak__Turuncu_Ay_Alt%C4%B1nda_Konser_yelwvy.png',
-    },
-    {
-        title: 'Kış Festivali — Ay Işığında Müzik',
-        tag: 'Festival Afişi',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1794791188/K%C4%B1%C5%9F_Festivali__Ay_I%C5%9F%C4%B1%C4%9F%C4%B1nda_M%C3%BCzik_msebbd.png',
-    },
+    videoEntry('Fever Party — Gece Kulübü', 'Hareketli Afiş', MOTION_POSTER_VIDEOS[2]),
+    videoEntry('White Party — Sinematik Afiş', 'Festival Key Visual', MOTION_POSTER_VIDEOS[3]),
+    videoEntry('Yener Çevik — Canlı Konser Afişi', 'Turne Afiş Tasarımı', MOTION_POSTER_VIDEOS[0]),
+    videoEntry('DJ Aykut — Event Visual', 'Audio Reactive Motion', MOTION_POSTER_VIDEOS[1]),
 ]
 
-// 5. Sol Alt 1: Yeni Dikey Slot (1080x1920 — 9:16)
+// 5. Sol Alt 1: Dikey Vitrin (9:16)
 const NEW_VERTICAL_SLOT_POOL = [
-    {
-        title: 'Özel Dikey Proje',
-        tag: 'Konsept Reel',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782293132/EXPORT_04_Efendy_Medya_%C4%B0%C3%A7erik_1-mp4_1_1080p_60fps_vp9_2mbps_cggkvj.webm',
-    },
-    {
-        title: 'Zeyland — Dikey Tanıtım',
-        tag: 'Sosyal Video',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782293143/EXPORT_19_Zeylandrealty_Video_2-mp4_1_1080p_60fps_vp9_2mbps_bjcria.webm',
-    },
-    {
-        title: 'Ala 8 Mayıs — Alternatif Kesim',
-        tag: 'Video Edit',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782293072/EXPORT_01_Ala_8_May%C4%B1s_Video-mp4_1_1080p_60fps_vp9_2mbps_gyvsug.webm',
-    },
+    videoEntry('Oğuz Utku — Ticari Mülk', 'Sosyal Video', getVideoAsset('videos/vault/export-10')),
+    videoEntry('Bungalov Tanıtım — Mekan', 'Konsept Reel', getVideoAsset('videos/vault/export-03')),
+    videoEntry('Ala 8 Mayıs — Alternatif Kesim', 'Video Edit', getVideoAsset('videos/vault/export-01')),
 ]
 
-// 6. Sol Alt 2: Hareketli Grafikler (1080x1920 — 9:16)
-const MOTION_GRAPHICS_POOL = [
-    {
-        title: 'Moonla — Tanıtım Videosu',
-        tag: '2D & 3D Animasyon',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450374/Moonla_1080_1_mv6j2b.webm',
-    },
-    {
-        title: 'Maprix — Rank Tracker',
-        tag: 'SaaS Motion Design',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450422/Maprix_Rank_Tracker_Video_4K_4_wte1l2.webm',
-    },
-    {
-        title: 'Kinetik Tipografi & UI',
-        tag: 'Hareketli Grafik',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450374/2_h4vhjm.webm',
-    },
-    {
-        title: 'Dinamik Arayüz Tanıtımı',
-        tag: 'UI / UX Motion',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450362/q3_1_fflfyh.webm',
-    },
-    {
-        title: 'Maprix — Yorum Stüdyosu',
-        tag: 'Ürün Animasyonu',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450404/Maprix_Yorum_St%C3%BCdyosu_Video_F1_4K_1_sci5wo.webm',
-    },
-    {
-        title: 'Dinamik Geçiş & Efektler',
-        tag: 'Motion Graphics',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450365/3_u5m6nb.webm',
-    },
-    {
-        title: 'Logo & Marka Hareketi',
-        tag: 'Brand Motion',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450367/1_afikf7.webm',
-    },
-    {
-        title: 'Maprix — Profil Analizi',
-        tag: 'Veri Görselleştirme',
-        type: 'video',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450393/Maprix_Profil_Analizi_Video_F1_4K_1_jdg4tm.webm',
-    },
-]
+// 6. Sol Alt 2: Hareketli Grafikler (9:16)
+const MOTION_GRAPHICS_POOL = MOTION_DESIGN_VIDEOS.map((item) =>
+    videoEntry(item.title, item.tag, item)
+)
 
-// 7. Sağ Alt 1: Sosyal Medya Gönderileri (2000x2500 - 4:5)
+// 7. Sağ Alt 1: Sosyal Medya Gönderileri (4:5)
 const SOCIAL_POST_POOL = [
-    {
-        title: 'Adana Napoli — Gurme Lezzet',
-        tag: 'Gastronomi Serisi',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782291202/pst1_hhyxbb.webp',
-    },
-    {
-        title: 'Hacı Hakkı Usta — Kebap Sanatı',
-        tag: 'Restoran Kimliği',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782291136/pst1_jzm9gt.webp',
-    },
-    {
-        title: 'Luna Mobilya — Modern Mekan',
-        tag: 'Katalog & Post',
-        type: 'image',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1782291496/pst4_wy0ccn.webp',
-    },
+    imageEntry('Adana Napoli — Gurme Lezzet', 'Gastronomi Serisi', 'projects/adananapoli/pst1'),
+    imageEntry('Hacı Hakkı Usta — Kebap Sanatı', 'Restoran Kimliği', 'projects/hacihakkiusta/pst1'),
+    imageEntry('Luna Mobilya — Modern Mekan', 'Katalog & Post', 'projects/luna-mobilya/pst4'),
 ]
 
-/**
- * Sade, Kutusuz & Premium Mozaik Kartı
- */
 const MosaicCard = memo(function MosaicCard({
     categoryName,
     items,
     interval = 5000,
     initialDelay = 0,
     targetSection = '#portfolio',
+    isHubVisible = false,
+    hasEverEnteredViewport = false,
     className = '',
 }) {
     const [index, setIndex] = useState(0)
     const [isHovered, setIsHovered] = useState(false)
     const prefersReducedMotion = usePrefersReducedMotion()
     const timerRef = useRef(null)
+    const videoRef = useRef(null)
 
     useEffect(() => {
-        if (prefersReducedMotion || isHovered || items.length <= 1) {
+        if (prefersReducedMotion || isHovered || !isHubVisible || items.length <= 1) {
             return undefined
         }
 
@@ -249,9 +99,20 @@ const MosaicCard = memo(function MosaicCard({
             clearTimeout(initialTimeout)
             if (timerRef.current) clearInterval(timerRef.current)
         }
-    }, [interval, initialDelay, isHovered, items.length, prefersReducedMotion])
+    }, [interval, initialDelay, isHovered, isHubVisible, items.length, prefersReducedMotion])
 
     const currentItem = items[index] || items[0]
+
+    useEffect(() => {
+        const videoElement = videoRef.current
+        if (!videoElement || currentItem.type !== 'video') return
+
+        if (isHubVisible && !prefersReducedMotion) {
+            videoElement.play().catch(() => {})
+        } else {
+            videoElement.pause()
+        }
+    }, [currentItem.src, currentItem.type, isHubVisible, prefersReducedMotion])
 
     const handleClick = () => {
         const target = document.querySelector(targetSection)
@@ -260,16 +121,6 @@ const MosaicCard = memo(function MosaicCard({
         }
     }
 
-    const optimizedSrc =
-        currentItem.type === 'image'
-            ? withCloudinaryImageTransform(currentItem.src, {
-                  width: 1000,
-                  crop: 'limit',
-                  quality: 'auto',
-                  format: 'auto',
-              })
-            : currentItem.src
-
     return (
         <div
             onClick={handleClick}
@@ -277,7 +128,6 @@ const MosaicCard = memo(function MosaicCard({
             onMouseLeave={() => setIsHovered(false)}
             className={`group relative w-full h-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#0c0c0c] cursor-pointer transition-all duration-500 hover:border-white/30 hover:shadow-[0_0_30px_rgba(255,255,255,0.03)] ${className}`}
         >
-            {/* Medya Katmanı (Crossfade) */}
             <AnimatePresence mode="popLayout">
                 <motion.div
                     key={`${categoryName}-${index}`}
@@ -289,30 +139,33 @@ const MosaicCard = memo(function MosaicCard({
                 >
                     {currentItem.type === 'video' ? (
                         <video
-                            src={optimizedSrc}
-                            autoPlay
+                            ref={videoRef}
+                            src={hasEverEnteredViewport && !prefersReducedMotion ? currentItem.src : undefined}
+                            poster={currentItem.poster}
+                            autoPlay={isHubVisible && !prefersReducedMotion}
                             muted
                             loop
                             playsInline
-                            preload="metadata"
+                            preload={hasEverEnteredViewport ? 'metadata' : 'none'}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                     ) : (
-                        <img
-                            src={optimizedSrc}
-                            alt={currentItem.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
+                        <picture className="block w-full h-full">
+                            {currentItem.avifSrc && <source type="image/avif" srcSet={currentItem.avifSrc} />}
+                            <img
+                                src={currentItem.src}
+                                alt={currentItem.title}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                        </picture>
                     )}
                 </motion.div>
             </AnimatePresence>
 
-            {/* Yumuşak Lüks Karartma */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
 
-            {/* Sade Alt Bilgi Alanı */}
             <div className="absolute bottom-3 left-3 right-3 pointer-events-none z-10 flex items-end justify-between gap-2">
                 <div className="space-y-0.5 max-w-[85%]">
                     <p className="text-[9px] font-mono uppercase tracking-widest text-white/50">
@@ -331,12 +184,9 @@ const MosaicCard = memo(function MosaicCard({
     )
 })
 
-/**
- * Dönen Yazılı & Çapraz Ok Tasarımlı Menü & Keşif Kartı (Sağ Alt)
- */
 const MENU_CATEGORIES = [
     { num: '01', label: 'Motion Afişler', tag: '9:16 Afiş', target: '#motion-showcase' },
-    { num: '02', label: 'Dikey Video Edit', tag: 'Reels & Kurgu', target: '#videos' },
+    { num: '02', label: 'Dikey Video Edit', tag: 'Reels & Kurgu', target: '#video-edit' },
     { num: '03', label: 'Reklam Kreatifleri', tag: 'E-Ticaret', target: '#ecommerce' },
     { num: '04', label: 'Sosyal Medya Grid', tag: 'Post & Katalog', target: '#portfolio-stack' },
 ]
@@ -349,7 +199,6 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
 
     return (
         <div className="relative w-full h-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#070709] p-3 sm:p-4 flex flex-col justify-between transition-all duration-500 hover:border-white/20 group">
-            {/* 1. Üst Bar: Başlık & Yıl */}
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.05] relative z-10">
                 <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/60">
                     Keşif & Menü
@@ -359,7 +208,6 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
                 </span>
             </div>
 
-            {/* 2. Ana Hero Keşif Kartı: Dönen Rozet & Çapraz Ok */}
             <div
                 onClick={() => handleJump('#portfolio-stack')}
                 className="group/cta relative z-10 overflow-hidden rounded-lg p-2.5 sm:p-3 bg-white/[0.02] hover:bg-white/[0.04] border border-white/[0.06] hover:border-white/20 cursor-pointer transition-all duration-300"
@@ -378,7 +226,6 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
                         </p>
                     </div>
 
-                    {/* Dönen Dairesel Yazı ve Ortada Çapraz Aşağı Bakan Ok (↘) */}
                     <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center flex-shrink-0">
                         <motion.div
                             animate={{ rotate: 360 }}
@@ -399,7 +246,6 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
                             </svg>
                         </motion.div>
 
-                        {/* Merkezdeki Çapraz Aşağı Bakan Ok (↘) */}
                         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 bg-white/[0.04] flex items-center justify-center transition-all duration-300 group-hover/cta:scale-110 group-hover/cta:bg-white group-hover/cta:border-white shadow-sm">
                             <svg
                                 className="w-3.5 h-3.5 text-white group-hover/cta:text-black transition-colors"
@@ -419,7 +265,6 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
                 </div>
             </div>
 
-            {/* 3. Hızlı İstatistikler / Kapsam Çubuğu */}
             <div className="grid grid-cols-3 gap-1.5 relative z-10">
                 <div className="px-2 py-1.5 rounded-lg bg-white/[0.015] border border-white/[0.04] text-center">
                     <span className="block text-[11px] sm:text-xs font-mono font-bold text-white/90">100+</span>
@@ -435,7 +280,6 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
                 </div>
             </div>
 
-            {/* 4. Alt Kısım: Zengin Kategori Yönlendirmeleri (Çizgisiz) */}
             <div className="space-y-1 relative z-10 pt-0.5">
                 {MENU_CATEGORIES.map((cat) => (
                     <button
@@ -466,24 +310,22 @@ const RotatingBadgeMenuCard = memo(function RotatingBadgeMenuCard() {
     )
 })
 
-/**
- * PORTFOLIO BENTO HUB — KUSURSUZ DIKDÖRTGEN BLOK
- *
- * MİMARİ:
- * ┌──────────────────────────────────────┬──────────────────────────────────────┐
- * │ [SOL ÜST]                            │ [SAĞ ÜST]                            │
- * │ Görsel Proje (4:5) + Reklam (4:5)    │ Dikey Video Edit (9:16)              │
- * │                                      │ Dik Motion Afiş (9:16)               │
- * ├──────────────────────────────────────┼──────────────────────────────────────┤
- * │ [SOL ALT]                            │ [SAĞ ALT]                            │
- * │ Yeni Dikey Slot (9:16)               │ Sosyal Medya Gönderileri (4:5)       │
- * │ Hareketli Grafikler (9:16)           │ Dönen Yazılı Çapraz Oklu Menü Kartı  │
- * └──────────────────────────────────────┴──────────────────────────────────────┘
- */
 export default function PortfolioBentoHub() {
+    const { ref: hubRef, isNearViewport: isHubVisible } = useNearViewport({
+        rootMargin: '250px 0px',
+        threshold: 0.05,
+        once: false,
+    })
+    const [hasEverEnteredViewport, setHasEverEnteredViewport] = useState(false)
+
+    useEffect(() => {
+        if (isHubVisible) {
+            setHasEverEnteredViewport(true)
+        }
+    }, [isHubVisible])
+
     return (
-        <div className="relative pt-2 pb-14 md:pt-6 md:pb-24 overflow-hidden w-full max-w-7xl mx-auto">
-            {/* Sitedeki Diğer Bölümlerle (Services) Uyumlu Başlık Alanı */}
+        <div ref={hubRef} className="relative pt-2 pb-14 md:pt-6 md:pb-24 overflow-hidden w-full max-w-7xl mx-auto">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -503,7 +345,6 @@ export default function PortfolioBentoHub() {
                 </p>
             </motion.div>
 
-            {/* BOŞLUKSUZ VE TAM BİR DİKDÖRTGEN FORMU OLUŞTURAN 12 KOLONLUK MOZAİK */}
             <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -511,9 +352,7 @@ export default function PortfolioBentoHub() {
                 transition={{ duration: 0.8 }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 items-stretch"
             >
-                {/* SOL YARI (6 KOLON): Üstte 2 Post (4:5) + Altta 2 Dikey (9:16) */}
                 <div className="col-span-12 lg:col-span-6 flex flex-col gap-2.5 sm:gap-3">
-                    {/* Sol Üst: 2 Tane 4:5 Post Görseli (Görsel Proje + Reklam Kreatifi) */}
                     <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                         <div className="w-full aspect-[4/5]">
                             <MosaicCard
@@ -522,6 +361,8 @@ export default function PortfolioBentoHub() {
                                 interval={4800}
                                 initialDelay={0}
                                 targetSection="#portfolio-stack"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                         <div className="w-full aspect-[4/5]">
@@ -531,11 +372,12 @@ export default function PortfolioBentoHub() {
                                 interval={5400}
                                 initialDelay={1000}
                                 targetSection="#ecommerce"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                     </div>
 
-                    {/* Sol Alt: 2 Tane 9:16 Dikey Slot (Yeni Dikey Slot + Hareketli Grafikler) */}
                     <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                         <div className="w-full aspect-[9/16]">
                             <MosaicCard
@@ -544,6 +386,8 @@ export default function PortfolioBentoHub() {
                                 interval={5200}
                                 initialDelay={1500}
                                 targetSection="#videos"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                         <div className="w-full aspect-[9/16]">
@@ -552,15 +396,15 @@ export default function PortfolioBentoHub() {
                                 items={MOTION_GRAPHICS_POOL}
                                 interval={4800}
                                 initialDelay={2500}
-                                targetSection="#motion-showcase"
+                                targetSection="#motion-design"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                     </div>
                 </div>
 
-                {/* SAĞ YARI (6 KOLON): Üstte 2 Dikey (9:16) + Altta 1 Post (4:5) & Dönen Oklu Menü */}
                 <div className="col-span-12 lg:col-span-6 flex flex-col gap-2.5 sm:gap-3">
-                    {/* Sağ Üst: 2 Tane 9:16 Dikey Slot (Dikey Video Edit + Dik Motion Afiş) */}
                     <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                         <div className="w-full aspect-[9/16]">
                             <MosaicCard
@@ -568,7 +412,9 @@ export default function PortfolioBentoHub() {
                                 items={VERTICAL_VIDEO_EDIT_POOL}
                                 interval={5200}
                                 initialDelay={600}
-                                targetSection="#videos"
+                                targetSection="#video-edit"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                         <div className="w-full aspect-[9/16]">
@@ -578,11 +424,12 @@ export default function PortfolioBentoHub() {
                                 interval={5800}
                                 initialDelay={1600}
                                 targetSection="#motion-showcase"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                     </div>
 
-                    {/* Sağ Alt: 1 Post (4:5) + Dönen Yazılı Çapraz Oklu Menü Kartı */}
                     <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                         <div className="w-full aspect-[4/5]">
                             <MosaicCard
@@ -591,6 +438,8 @@ export default function PortfolioBentoHub() {
                                 interval={5000}
                                 initialDelay={800}
                                 targetSection="#portfolio-stack"
+                                isHubVisible={isHubVisible}
+                                hasEverEnteredViewport={hasEverEnteredViewport}
                             />
                         </div>
                         <div className="w-full aspect-[4/5]">

@@ -1,65 +1,14 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getAdaptiveRootMargin, useAutoSnapCarousel, useIsMobileViewport, usePrefersReducedMotion } from '../../hooks'
-import { withCloudinaryImageTransform } from '../../utils/cloudinaryImage'
-
-const DISABLE_VIDEO_MEDIA_FOR_PERF_TEST = true
-
-const MOTION_POSTERS = [
-    {
-        title: 'Concert Poster Motion',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782292911/Yener-Cevik_cloud_eulj7c.webm',
-        perfTestEnabled: true,
-    },
-    {
-        title: 'DJ Poster Motion',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1782292990/Aykut_ara3dt.webm',
-        perfTestEnabled: true,
-    },
-    {
-        title: 'Personal Branding Motion',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1786795456/Fever_Party_Afi%C5%9F_son_0908_kc5ewv.webm',
-        perfTestEnabled: true,
-    },
-    {
-        title: 'Pearl White Party Motion',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1787091869/White_Party_Son_01_Webm_uq3ykr.webm',
-        perfTestEnabled: true,
-    },
-    {
-        title: 'Sancak — Turuncu Ay Altında Konser',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1794791195/Sancak__Turuncu_Ay_Alt%C4%B1nda_Konser_yelwvy.png',
-        type: 'image',
-    },
-    {
-        title: 'Kış Festivali — Ay Işığında Müzik',
-        src: 'https://res.cloudinary.com/dncvyujpl/image/upload/v1794791188/K%C4%B1%C5%9F_Festivali__Ay_I%C5%9F%C4%B1%C4%9F%C4%B1nda_M%C3%BCzik_msebbd.png',
-        type: 'image',
-    },
-]
+import { MOTION_POSTER_VIDEOS } from '../../data/mediaCatalog'
 
 function playVideo(videoElement) {
     if (!videoElement) return
-    const isPerfTestVideo = videoElement.dataset.perfTestVideo === 'true'
-    if (DISABLE_VIDEO_MEDIA_FOR_PERF_TEST && !isPerfTestVideo) return
     const playPromise = videoElement.play()
     if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => { })
     }
-}
-
-function getOptimizedVideoSrc(src, isMobileViewport, qualityTier = 'neighbor') {
-    if (!isMobileViewport || typeof src !== 'string') return src
-
-    if (!src.includes('/q_auto/f_auto/')) {
-        return src
-    }
-
-    if (qualityTier === 'active') {
-        return src.replace('/q_auto/f_auto/', '/q_auto:good/f_auto/dpr_auto/w_720/')
-    }
-
-    return src.replace('/q_auto/f_auto/', '/q_auto:eco/f_auto/w_480/')
 }
 
 function useObservedVideoSet(itemCount, rootMargin, { eagerLoad = false, disablePlayback = false, disableViewportPause = false } = {}) {
@@ -172,11 +121,9 @@ const PosterCard = memo(function PosterCard({
         index === (activeIndex - 1 + itemCount) % itemCount ||
         index === (activeIndex + 1) % itemCount
     )
-    const mobileQualityTier = isActiveMobile ? 'active' : isNeighborMobile ? 'neighbor' : 'none'
-    const isImage = video.type === 'image'
-    const isPerfTestVideo = video.perfTestEnabled === true
-    const shouldLoad = isPerfTestVideo && !prefersReducedMotion && (isMobileViewport ? mobileQualityTier !== 'none' : videoSet.loaded[index])
-    const resolvedSrc = getOptimizedVideoSrc(video.src, isMobileViewport, mobileQualityTier)
+    const shouldLoad = !prefersReducedMotion && (
+        isMobileViewport ? (isActiveMobile || isNeighborMobile) : videoSet.loaded[index]
+    )
 
     return (
         <article
@@ -191,35 +138,24 @@ const PosterCard = memo(function PosterCard({
                 shouldDim ? 'opacity-40' : 'opacity-100',
             ].join(' ')}
         >
-            {isImage ? (
-                <img
-                    className="h-full w-full object-cover"
-                    src={withCloudinaryImageTransform(video.src, { width: 1080, quality: 'auto', format: 'auto' })}
-                    alt={video.title}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                />
-            ) : (
-                <video
-                    ref={(node) => {
-                        videoSet.videoRefs.current[index] = node
-                    }}
-                    className="h-full w-full object-cover"
-                    autoPlay={isPerfTestVideo && !prefersReducedMotion}
-                    data-perf-test-video={isPerfTestVideo ? 'true' : undefined}
-                    muted
-                    loop
-                    playsInline
-                    preload={shouldLoad ? 'metadata' : 'none'}
-                    src={shouldLoad ? resolvedSrc : undefined}
-                    onLoadedData={() => {
-                        if (!prefersReducedMotion && (!isMobileViewport || isActiveMobile)) {
-                            playVideo(videoSet.videoRefs.current[index])
-                        }
-                    }}
-                />
-            )}
-
+            <video
+                ref={(node) => {
+                    videoSet.videoRefs.current[index] = node
+                }}
+                className="h-full w-full object-cover"
+                autoPlay={!prefersReducedMotion && (!isMobileViewport || isActiveMobile)}
+                muted
+                loop
+                playsInline
+                poster={video.poster}
+                preload={shouldLoad ? 'metadata' : 'none'}
+                src={shouldLoad ? video.src : undefined}
+                onLoadedData={() => {
+                    if (!prefersReducedMotion && (!isMobileViewport || isActiveMobile)) {
+                        playVideo(videoSet.videoRefs.current[index])
+                    }
+                }}
+            />
         </article>
     )
 })
@@ -235,7 +171,7 @@ export default function MotionShowcase() {
         ? '300px 0px'
         : getAdaptiveRootMargin('200px 0px', '300px 0px')
 
-    const posterVideoSet = useObservedVideoSet(MOTION_POSTERS.length, intersectionRootMargin, {
+    const posterVideoSet = useObservedVideoSet(MOTION_POSTER_VIDEOS.length, intersectionRootMargin, {
         disablePlayback: prefersReducedMotion,
         disableViewportPause: isMobileViewport,
     })
@@ -248,7 +184,7 @@ export default function MotionShowcase() {
         containerRef: posterTrackRef,
         activeIndex: posterActiveIndex,
         setActiveIndex: setPosterActiveIndex,
-        itemCount: MOTION_POSTERS.length,
+        itemCount: MOTION_POSTER_VIDEOS.length,
         enabled: isMobileViewport,
         intervalMs: 5000,
         pauseAfterInteractionMs: 8000,
@@ -288,7 +224,7 @@ export default function MotionShowcase() {
 
                 <div
                     ref={posterTrackRef}
-                    className="touch-scroll-native -mx-4 flex gap-4 overflow-x-auto px-4 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0"
+                    className="touch-scroll-native -mx-4 flex gap-4 overflow-x-auto px-4 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible md:px-0"
                     onMouseLeave={isMobileViewport ? undefined : handlePosterLeave}
                     onScroll={handlePosterTrackScroll}
                     onTouchStart={onPosterTrackInteractStart}
@@ -300,13 +236,13 @@ export default function MotionShowcase() {
                         onPosterTrackInteractEnd()
                     }}
                 >
-                    {MOTION_POSTERS.map((video, index) => (
+                    {MOTION_POSTER_VIDEOS.map((video, index) => (
                         <div key={video.src} className="w-[78vw] max-w-[340px] shrink-0 snap-center md:w-full md:max-w-none md:shrink md:snap-none">
                             <PosterCard
                                 activeIndex={posterActiveIndex}
                                 disableHover={isMobileViewport}
                                 hoveredIndex={posterHoveredIndex}
-                                itemCount={MOTION_POSTERS.length}
+                                itemCount={MOTION_POSTER_VIDEOS.length}
                                 index={index}
                                 isMobileViewport={isMobileViewport}
                                 prefersReducedMotion={prefersReducedMotion}
@@ -317,7 +253,6 @@ export default function MotionShowcase() {
                         </div>
                     ))}
                 </div>
-
             </div>
         </section>
     )

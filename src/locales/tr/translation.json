@@ -91,25 +91,23 @@
         "workLabel": "Video Projesi",
         "holdToWatch": "BASILI TUT · TAM İZLE · BASILI TUT ·",
         "videos": {
-            "video01": "Etkinlik",
-            "video02": "Anaokulu",
-            "video03": "Sosyal Medya",
-            "video04": "İçerik",
-            "video05": "Gayrimenkul",
-            "video06": "Motion",
-            "video07": "Mekan",
-            "video08": "Video Edit",
-            "video09": "Ticari Mülk",
-            "video10": "Marka Tanıtımı",
-            "video11": "Video Edit",
-            "video12": "Ürün",
-            "video13": "Kurumsal",
-            "video14": "Video Edit",
-            "video15": "Etkinlik",
-            "video16": "Video Edit",
-            "video17": "Motion",
-            "video18": "Video Edit",
-            "video19": "Emlak"
+            "export01": "Etkinlik",
+            "export02": "Marka Tanıtımı",
+            "export03": "Mekan",
+            "export05": "Kurumsal",
+            "export06": "Ticari Mülk",
+            "export07": "Etkinlik",
+            "export08": "Motion",
+            "export09": "Motion",
+            "export10": "Ticari Mülk & Konut",
+            "export11": "Anaokulu",
+            "export12": "Ürün",
+            "export13": "Video Edit",
+            "export14": "Video Edit",
+            "export15": "Sosyal Medya",
+            "export16": "Video Edit",
+            "export17": "Video Edit",
+            "export18": "Video Edit"
         },
         "categories": {
             "hype": {
@@ -240,37 +238,13 @@
             "deliverables": "Sosyal Medya Tasarımları",
             "description": "Geleneksel tatlı kültürünü dijital estetikle buluşturan görsel konsept. Baklava ve şerbetli tatlıların lezzet algısını güçlendiren, iştah kabartıcı ve profesyonel sosyal medya tasarımları."
         },
-        "akdenizetkinlik": {
-            "title": "Akdeniz Etkinlik",
-            "year": "2025",
-            "category": "Sosyal Medya - Marka Kimliği",
-            "role": "Görsel İçerik Tasarım",
-            "deliverables": "Logo, Sosyal Medya Tasarımları",
-            "description": "Eğlence dünyasının ritmini yakalayan bütünsel marka kimliği çalışması. Konserlerden partilere kadar her etkinlik konseptine özel uyarlanmış, canlı ve etkileyici sosyal medya tasarımları."
-        },
-        "tırnaktrend": {
-            "title": "Tırnak Trend",
+        "luna-mobilya": {
+            "title": "Luna Mobilya",
             "year": "2025",
             "category": "Sosyal Medya",
-            "role": "Görsel İçerik Tasarımı",
-            "deliverables": "Sosyal Medya Tasarımları",
-            "description": "Güzellik sektöründe fark yaratan, müşteri kazanımı odaklı kampanya görselleri. Nail art hizmetlerini ve fırsatları öne çıkaran, dönüşüm sağlayan sosyal medya reklam tasarımları."
-        },
-        "bbstransfer": {
-            "title": "BBS Transfer",
-            "year": "2025",
-            "category": "Sosyal Medya",
-            "role": "Görsel İçerik Tasarımı",
-            "deliverables": "Sosyal Medya Tasarımları",
-            "description": "BBS Transfer'in sunduğu lüks ulaşım deneyimini dijital vitrine taşıyan estetik kurgu. Yolcu konforunu ve güvenliğini ön plana çıkaran, hedef kitle odaklı sosyal medya tasarımları."
-        },
-        "kumrualtı": {
-            "title": "Kumrualtı",
-            "year": "2025",
-            "category": "Sosyal Medya",
-            "role": "Görsel İçerik Tasarım",
-            "deliverables": "Sosyal Medya Tasarımları",
-            "description": "Kumrualtı'nın sunduğu eşsiz sokak lezzetlerini dijital vitrine taşıyan iştah kabartıcı içerik kurgusu. Hedef kitleyi acıktıran, samimi ve dikkat çekici sosyal medya tasarımları."
+            "role": "Sosyal Medya Tasarımı",
+            "deliverables": "Post Tasarımları",
+            "description": "Luna Mobilya için sıcak, zarif ve ürün odaklı sosyal medya görselleri. Dijital vitrin deneyimini güçlendiren modern mobilya kampanya tasarımları."
         }
     }
 }

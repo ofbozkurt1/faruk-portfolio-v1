@@ -1,8 +1,6 @@
 ﻿/**
  * Projects Data - The "No-CMS" Local Database
- * Single source of truth for all project data
- * 
- * Image counts are maintained explicitly to keep public assets out of the build graph.
+ * Single source of truth for all project metadata.
  */
 
 const PROJECT_DATA = [
@@ -14,10 +12,9 @@ const PROJECT_DATA = [
         year: "2024",
         role: "Visual Design",
         deliverables: "Logo, Brand Kit",
-        // Phase 1 CDN pilot: Novastra uses normalized Cloudinary assets pst1.webp -> pst12.webp
         postCount: 12,
         longPostCount: 0,
-        storyCount: 0,
+        storyCount: 8,
         description: "Premium brand identity design with a focus on minimalist luxury aesthetics. Complete visual system including logo, typography, and brand guidelines.",
         credits: "Art Direction: Faruk",
         techStack: ["illustrator", "photoshop"],
@@ -41,14 +38,13 @@ const PROJECT_DATA = [
         year: "2024",
         role: "Content Design",
         deliverables: "Posts, Templates",
-        // Phase 4 CDN rollout: Google Yorumlar uses Cloudinary post/story assets
-        postCount: 9,
+        postCount: 10,
         longPostCount: 0,
         storyCount: 4,
         description: "Social media campaign design for Google reviews engagement. Dynamic motion graphics and eye-catching visual content optimized for multiple platforms.",
         credits: "Design & Motion: Faruk",
         techStack: ["photoshop", "illustrator"],
-        client: "Ã‡eÅŸitli MÃ¼ÅŸteriler",
+        client: "Çeşitli Müşteriler",
         identity: {
             colors: [
                 { code: "#4285F4", name: "Google Blue" },
@@ -69,7 +65,6 @@ const PROJECT_DATA = [
         role: "Social Design",
         deliverables: "Posts, Stories",
         stackFormat: 'story',
-        // Phase 5 CDN rollout: Adana Napoli uses Cloudinary assets
         postCount: 2,
         longPostCount: 0,
         storyCount: 5,
@@ -96,7 +91,6 @@ const PROJECT_DATA = [
         year: "2024",
         role: "Social Design",
         deliverables: "Posts",
-        // Phase 6 CDN rollout
         postCount: 3,
         longPostCount: 0,
         storyCount: 0,
@@ -124,7 +118,6 @@ const PROJECT_DATA = [
         role: "Social Design",
         deliverables: "Posts, Stories",
         stackFormat: 'hybrid',
-        // Phase 6 CDN rollout
         postCount: 5,
         longPostCount: 0,
         storyCount: 3,
@@ -168,53 +161,6 @@ const PROJECT_DATA = [
             fontFamily: "Inter",
             fontStyle: "Elegant Sans"
         }
-    },
-    {
-        id: "akdenizetkinlik",
-        title: "Akdeniz Etkinlik",
-        brandColor: "#00BCD4",
-        category: "Event Design",
-        year: "2024",
-        role: "Visual Design",
-        deliverables: "Posts, Banners",
-        // Phase 6 CDN rollout
-        postCount: 15,
-        longPostCount: 0,
-        storyCount: 0,
-        // Custom display order for GridView
-        customOrder: [
-            { type: 'longPost', index: 1 },
-            { type: 'post', index: 1 },
-            { type: 'post', index: 2 },
-            { type: 'post', index: 3 },
-            { type: 'longPost', index: 2 },
-            { type: 'post', index: 4 },
-            { type: 'post', index: 5 },
-            { type: 'post', index: 6 },
-            { type: 'post', index: 7 },
-            { type: 'post', index: 8 },
-            { type: 'post', index: 9 },
-            { type: 'post', index: 10 },
-            { type: 'post', index: 11 },
-            { type: 'post', index: 12 },
-            { type: 'post', index: 13 },
-            { type: 'post', index: 14 },
-            { type: 'post', index: 15 }
-        ],
-        description: "Event branding and promotional design for Akdeniz Etkinlik. Eye-catching visuals for concerts, festivals, and special events.",
-        credits: "Design: Faruk",
-        techStack: ["photoshop", "illustrator"],
-        client: "Akdeniz Etkinlik",
-        identity: {
-            colors: [
-                { code: "#00BCD4", name: "Cyan" },
-                { code: "#FF4081", name: "Pink Accent" },
-                { code: "#1A1A2E", name: "Midnight" },
-                { code: "#FFFFFF", name: "White" }
-            ],
-            fontFamily: "Poppins",
-            fontStyle: "Modern Sans"
-        }
     }
 ]
 
@@ -228,7 +174,3 @@ export const PROJECTS = PROJECT_DATA
 export function getProjectById(id) {
     return PROJECTS.find(project => project.id === id)
 }
-
-
-
-

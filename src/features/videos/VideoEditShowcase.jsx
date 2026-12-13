@@ -6,70 +6,29 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { usePrefersReducedMotion, useIsMobileViewport } from '../../hooks'
+import { VIDEO_EDIT_VIDEOS } from '../../data/mediaCatalog'
 
-const VIDEO_EDITS = [
-    {
-        id: 1,
-        title: 'Kurgu & Ritim',
-        sub: 'Video Edit 01',
-        tag: 'Dinamik Kesim',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450220/Video-Edit-1_lk21eh.webm',
-    },
-    {
-        id: 2,
-        title: 'Renk & Duygu',
-        sub: 'Video Edit 02',
-        tag: 'Color Grading',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450241/Video-Edit-2_mvq6ha.webm',
-    },
-    {
-        id: 3,
-        title: 'Reels & İçerik',
-        sub: 'Video Edit 03',
-        tag: 'Sosyal Medya',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450178/Video-Edit-3_fpd3cf.webm',
-    },
-    {
-        id: 4,
-        title: 'Tanıtım & Hikaye',
-        sub: 'Video Edit 04',
-        tag: 'Ticari Kurgu',
-        src: 'https://res.cloudinary.com/dncvyujpl/video/upload/v1794450213/Video-Edit-4_lpvq8x.webm',
-    },
-]
-
-const VideoEditCard = memo(function VideoEditCard({ item, index, isMobileViewport }) {
+const VideoEditCard = memo(function VideoEditCard({ item, index }) {
     const videoRef = useRef(null)
     const cardRef = useRef(null)
     const prefersReducedMotion = usePrefersReducedMotion()
     const isInView = useInView(cardRef, { amount: 0.4, once: false })
-    const [isLoaded, setIsLoaded] = useState(false)
-    const [isHovered, setIsHovered] = useState(false)
+    const [isLoaded, setIsLoaded] = useState(index < 2)
 
-    // Load src lazily
     useEffect(() => {
         if (isInView || index < 2) setIsLoaded(true)
     }, [isInView, index])
 
-    // Desktop: auto-play when in view
     useEffect(() => {
-        if (!videoRef.current || prefersReducedMotion || isMobileViewport) return
+        if (!videoRef.current || prefersReducedMotion) return
         if (isInView) {
             videoRef.current.play().catch(() => {})
         } else {
             videoRef.current.pause()
         }
-    }, [isInView, prefersReducedMotion, isMobileViewport])
+    }, [isInView, prefersReducedMotion])
 
-    // Mobile: play on hover / tap
-    useEffect(() => {
-        if (!videoRef.current || prefersReducedMotion || !isMobileViewport) return
-        if (isInView) {
-            videoRef.current.play().catch(() => {})
-        } else {
-            videoRef.current.pause()
-        }
-    }, [isInView, prefersReducedMotion, isMobileViewport])
+    const showPlayOverlay = prefersReducedMotion || !isInView
 
     return (
         <motion.div
@@ -78,8 +37,6 @@ const VideoEditCard = memo(function VideoEditCard({ item, index, isMobileViewpor
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, delay: index * 0.12, ease: [0.25, 1, 0.5, 1] }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
             className="group relative flex-shrink-0 w-[70vw] max-w-[220px] md:w-full md:max-w-none snap-center"
         >
             {/* Aspect container 9:16 */}
@@ -91,6 +48,7 @@ const VideoEditCard = memo(function VideoEditCard({ item, index, isMobileViewpor
                 <video
                     ref={videoRef}
                     src={isLoaded ? item.src : undefined}
+                    poster={item.poster}
                     muted
                     loop
                     playsInline
@@ -108,13 +66,13 @@ const VideoEditCard = memo(function VideoEditCard({ item, index, isMobileViewpor
                     </span>
                 </div>
 
-                {/* Play pulse — hidden when playing */}
+                {/* Play indicator — shown only when paused or reduced motion */}
                 <motion.div
-                    animate={{ opacity: isHovered || !isInView ? 0 : 0.6 }}
+                    animate={{ opacity: showPlayOverlay ? 0.65 : 0 }}
                     transition={{ duration: 0.3 }}
                     className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
                 >
-                    <div className="w-11 h-11 rounded-full border border-white/40 bg-white/10 flex items-center justify-center backdrop-blur-sm">
+                    <div className="w-11 h-11 rounded-full border border-white/40 bg-white/10 flex items-center justify-center">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
                             <path d="M8 5v14l11-7z" />
                         </svg>
@@ -159,7 +117,7 @@ export default function VideoEditShowcase() {
                     </div>
                     <div className="flex items-center gap-6 ml-[64px] md:ml-0 pb-1">
                         <div className="text-center">
-                            <p className="text-xl md:text-2xl font-mono font-bold text-white/90">4</p>
+                            <p className="text-xl md:text-2xl font-mono font-bold text-white/90">{VIDEO_EDIT_VIDEOS.length}</p>
                             <p className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Kurgu</p>
                         </div>
                         <div className="w-px h-8 bg-white/10" />
@@ -183,12 +141,11 @@ export default function VideoEditShowcase() {
                             : 'grid grid-cols-4 gap-3 md:gap-4'
                     }
                 >
-                    {VIDEO_EDITS.map((item, index) => (
+                    {VIDEO_EDIT_VIDEOS.map((item, index) => (
                         <VideoEditCard
                             key={item.id}
                             item={item}
                             index={index}
-                            isMobileViewport={isMobileViewport}
                         />
                     ))}
                 </div>

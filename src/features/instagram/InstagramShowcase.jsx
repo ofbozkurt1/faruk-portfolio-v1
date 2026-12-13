@@ -1,35 +1,9 @@
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import ResponsiveImage from '../../components/ui/ResponsiveImage'
+import { INSTAGRAM_POSTS } from '../../data/mediaCatalog'
 
 const PROFILE_IMAGE = '/gorseller/profil/ppwebp1.webp'
-
-const INSTAGRAM_POSTS = [
-    {
-        id: 'ig-pst-1',
-        src: '/gorseller/intagramgorseller/pst1.webp',
-    },
-    {
-        id: 'ig-pst-2',
-        src: '/gorseller/intagramgorseller/pst2.webp',
-    },
-    {
-        id: 'ig-pst-3',
-        src: '/gorseller/intagramgorseller/pst3.webp',
-    },
-    {
-        id: 'ig-pst-4',
-        src: '/gorseller/intagramgorseller/pst4.webp',
-    },
-    {
-        id: 'ig-pst-5',
-        src: '/gorseller/intagramgorseller/pst5.webp',
-    },
-    {
-        id: 'ig-pst-6',
-        src: '/gorseller/intagramgorseller/pst6.webp',
-    },
-]
 
 function HeartIcon() {
     return (
@@ -71,6 +45,7 @@ const InstagramPostCard = memo(function InstagramPostCard({ alt, post }) {
         <article className="group relative aspect-[4/5] overflow-hidden rounded-md border border-white/10 bg-[#0a0a0a]">
             <ResponsiveImage
                 src={post.src}
+                avifSrc={post.avifSrc}
                 alt={alt}
                 loading="lazy"
                 decoding="async"

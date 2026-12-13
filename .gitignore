@@ -9,3 +9,8 @@ dist/
 # Editor logs
 .idea/
 .vscode/
+
+# Raw media staging & local env overrides
+media-raw/
+public/media/
+.env.local
