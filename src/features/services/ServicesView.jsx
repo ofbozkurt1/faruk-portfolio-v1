@@ -1,11 +1,9 @@
 /**
- * ServicesView Component - SIMPLIFIED FOR PERFORMANCE
- * Removed: text-shadow glow, 01/02 numbers, decorative symbols
- * Kept: Side slide animation, color change
+ * ServicesView Component - OPTIMIZED
  */
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useIsMobileViewport } from '../../hooks'
 
@@ -15,29 +13,29 @@ const services = [
         titleKey: 'services.socialMedia.title',
         descKey: 'services.socialMedia.description',
         tags: ['instagramGrid', 'storySets', 'campaigns'],
-        color: '#9333EA'
+        color: '#9333EA',
     },
     {
         id: 2,
         titleKey: 'services.motionDesign.title',
         descKey: 'services.motionDesign.description',
         tags: ['2dAnimation', 'logoReveal', 'kineticTypo'],
-        color: '#3B82F6'
+        color: '#3B82F6',
     },
     {
         id: 3,
         titleKey: 'services.videoEditing.title',
         descKey: 'services.videoEditing.description',
         tags: ['reelsTikTok', 'colorGrading', 'soundDesign'],
-        color: '#EC4899'
+        color: '#EC4899',
     },
     {
         id: 4,
         titleKey: 'services.adCreatives.title',
         descKey: 'services.adCreatives.description',
         tags: ['campaignVisuals', 'performanceAds', 'digitalBanners'],
-        color: '#F97316'
-    }
+        color: '#F97316',
+    },
 ]
 
 export default function ServicesView() {
@@ -47,53 +45,48 @@ export default function ServicesView() {
 
     return (
         <section className="relative pt-10 pb-6 md:pt-24 md:pb-14 overflow-hidden">
-            {/* Content */}
-            <div className="relative z-10 max-w-6xl mx-auto px-6">
-                {/* Section Header - CENTERED */}
-                <motion.div
+            <div className="relative z-10 max-w-6xl mx-auto px-1 sm:px-6">
+                <m.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                     className="mb-4 md:mb-12 text-center"
                 >
-                    <div className="flex items-center justify-center gap-6">
-                        <div style={{ width: 60, height: 1, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3))' }} />
+                    <div className="flex items-center justify-center gap-4 md:gap-6">
+                        <div className="w-10 md:w-[60px] h-px bg-gradient-to-r from-transparent to-white/30" />
                         <h2 className="text-3xl md:text-6xl font-bold tracking-tight text-[#F2F2F2]">
                             {t('services.title', 'Services')}
                         </h2>
-                        <div style={{ width: 60, height: 1, background: 'linear-gradient(90deg, rgba(255,255,255,0.3), transparent)' }} />
+                        <div className="w-10 md:w-[60px] h-px bg-gradient-to-r from-white/30 to-transparent" />
                     </div>
-                </motion.div>
+                </m.div>
 
-                {/* Services List */}
                 <div className="space-y-0">
                     {services.map((service, index) => (
-                        <motion.div
+                        <m.div
                             key={service.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1, duration: 0.5 }}
-                            onMouseEnter={() => setHoveredIndex(index)}
-                            onMouseLeave={() => setHoveredIndex(null)}
+                            onMouseEnter={() => isDesktop && setHoveredIndex(index)}
+                            onMouseLeave={() => isDesktop && setHoveredIndex(null)}
                             style={{
                                 borderBottom: '1px solid rgba(255,255,255,0.08)',
                                 cursor: 'pointer',
-                                position: 'relative'
+                                position: 'relative',
                             }}
                         >
-                            <motion.div
+                            <m.div
                                 animate={{
                                     opacity: hoveredIndex === null || hoveredIndex === index ? 1 : 0.3,
-                                    x: hoveredIndex === index && isDesktop ? 20 : 0
+                                    x: hoveredIndex === index && isDesktop ? 20 : 0,
                                 }}
                                 transition={{ duration: 0.3, ease: 'easeOut' }}
                                 className="py-6 md:py-10"
                             >
-                                {/* Row Content - Grid Layout */}
                                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-4 lg:gap-10 items-start lg:items-center">
-                                    {/* Left: Title Only (No number) */}
                                     <div className="flex items-center">
                                         <h3
                                             className="whitespace-normal lg:whitespace-nowrap"
@@ -103,30 +96,28 @@ export default function ServicesView() {
                                                 color: hoveredIndex === index ? service.color : '#F2F2F2',
                                                 lineHeight: 1.1,
                                                 letterSpacing: '-0.02em',
-                                                transition: 'color 0.3s ease'
+                                                transition: 'color 0.3s ease',
                                             }}
                                         >
                                             {t(service.titleKey)}
                                         </h3>
                                     </div>
 
-                                    {/* Right: Description + Tags */}
                                     <div className="w-full lg:w-[380px] flex-shrink-0">
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                                        <div className="flex flex-col gap-3">
                                             <p
                                                 style={{
                                                     color: 'rgba(255,255,255,0.5)',
                                                     fontSize: 14,
                                                     lineHeight: 1.6,
                                                     textAlign: 'left',
-                                                    margin: 0
+                                                    margin: 0,
                                                 }}
                                             >
                                                 {t(service.descKey)}
                                             </p>
 
-                                            {/* Simple Tags */}
-                                            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                                            <div className="flex gap-1.5 flex-wrap">
                                                 {service.tags.map((tag) => (
                                                     <span
                                                         key={tag}
@@ -136,13 +127,13 @@ export default function ServicesView() {
                                                             fontWeight: 500,
                                                             letterSpacing: '0.08em',
                                                             textTransform: 'uppercase',
-                                                            color: hoveredIndex === index ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.4)',
+                                                            color: hoveredIndex === index ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.45)',
                                                             padding: '4px 8px',
                                                             background: hoveredIndex === index ? `${service.color}15` : 'rgba(255,255,255,0.03)',
                                                             border: `1px solid ${hoveredIndex === index ? `${service.color}50` : 'rgba(255,255,255,0.08)'}`,
                                                             borderRadius: 50,
                                                             transition: 'all 0.3s ease',
-                                                            whiteSpace: 'nowrap'
+                                                            whiteSpace: 'nowrap',
                                                         }}
                                                     >
                                                         {t(`services.tags.${tag}`)}
@@ -153,8 +144,7 @@ export default function ServicesView() {
                                     </div>
                                 </div>
 
-                                {/* Hover Indicator Line */}
-                                <motion.div
+                                <m.div
                                     initial={{ scaleX: 0 }}
                                     animate={{ scaleX: hoveredIndex === index ? 1 : 0 }}
                                     transition={{ duration: 0.3 }}
@@ -165,11 +155,11 @@ export default function ServicesView() {
                                         width: '100%',
                                         height: 2,
                                         background: `linear-gradient(90deg, ${service.color}, transparent)`,
-                                        transformOrigin: 'left'
+                                        transformOrigin: 'left',
                                     }}
                                 />
-                            </motion.div>
-                        </motion.div>
+                            </m.div>
+                        </m.div>
                     ))}
                 </div>
             </div>

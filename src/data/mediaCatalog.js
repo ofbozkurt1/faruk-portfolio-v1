@@ -99,14 +99,38 @@ export const ECOMMERCE_EXPANDED_ORDER = [
     { brand: 'velorsaat', basePaths: ECOMMERCE_BRANDS.velorsaat.posts },
 ]
 
+export const INSTAGRAM_REELS = [
+    {
+        id: 'ig-reel-1',
+        type: 'video',
+        titleKey: 'instagramShowcase.reels.kineticTypo',
+        ...getVideoAsset('videos/motion-design/kinetic-typo'),
+    },
+    {
+        id: 'ig-reel-2',
+        type: 'video',
+        titleKey: 'instagramShowcase.reels.transitionsFx',
+        ...getVideoAsset('videos/motion-design/transitions-fx'),
+    },
+    {
+        id: 'ig-reel-3',
+        type: 'video',
+        titleKey: 'instagramShowcase.reels.logoBrand',
+        ...getVideoAsset('videos/motion-design/logo-brand'),
+    },
+]
+
 export const INSTAGRAM_POSTS = range(6, (n) => {
     const asset = getImageAsset(`instagram/pst${n}`, 'sm')
     return {
         id: `ig-pst-${n}`,
+        type: 'image',
         src: asset.webp,
         avifSrc: asset.avif,
     }
 })
+
+export const INSTAGRAM_FEED = [...INSTAGRAM_REELS, ...INSTAGRAM_POSTS]
 
 export const MOTION_DESIGN_VIDEOS = [
     {
@@ -119,6 +143,46 @@ export const MOTION_DESIGN_VIDEOS = [
     },
     {
         id: 2,
+        title: 'Moonla — Kampanya',
+        sub: 'SaaS Tanıtım',
+        tag: 'Animasyon',
+        featured: false,
+        ...getVideoAsset('videos/motion-design/moonla-2'),
+    },
+    {
+        id: 3,
+        title: 'Moonla — Web Tasarım',
+        sub: 'UI / Motion',
+        tag: 'UI Motion',
+        featured: false,
+        ...getVideoAsset('videos/motion-design/moonla-web-tasarim'),
+    },
+    {
+        id: 4,
+        title: 'Visoft',
+        sub: 'Marka Filmi',
+        tag: '2D/3D Motion',
+        featured: false,
+        ...getVideoAsset('videos/motion-design/visoft'),
+    },
+    {
+        id: 5,
+        title: 'Visoft — Ürün Tanıtımı',
+        sub: 'SaaS Motion',
+        tag: 'Ürün Motion',
+        featured: false,
+        ...getVideoAsset('videos/motion-design/visoft-2'),
+    },
+    {
+        id: 6,
+        title: 'Visoft — Konsept',
+        sub: 'Motion Tasarım',
+        tag: 'Motion',
+        featured: false,
+        ...getVideoAsset('videos/motion-design/visoft-reel'),
+    },
+    {
+        id: 7,
         title: 'Maprix — Rank Tracker',
         sub: 'Ürün Tanıtımı',
         tag: 'UI Motion',
@@ -126,23 +190,7 @@ export const MOTION_DESIGN_VIDEOS = [
         ...getVideoAsset('videos/motion-design/maprix-rank-tracker'),
     },
     {
-        id: 3,
-        title: 'Kinetik Tipografi',
-        sub: 'Brand Film',
-        tag: '2D Animasyon',
-        featured: false,
-        ...getVideoAsset('videos/motion-design/kinetic-typo'),
-    },
-    {
-        id: 4,
-        title: 'Dinamik Arayüz',
-        sub: 'UI / UX Motion',
-        tag: 'Ürün Görsel',
-        featured: false,
-        ...getVideoAsset('videos/motion-design/dynamic-ui'),
-    },
-    {
-        id: 5,
+        id: 8,
         title: 'Maprix — Yorum Stüdyosu',
         sub: 'Özellik Tanıtımı',
         tag: 'UI Motion',
@@ -150,23 +198,7 @@ export const MOTION_DESIGN_VIDEOS = [
         ...getVideoAsset('videos/motion-design/maprix-review-studio'),
     },
     {
-        id: 6,
-        title: 'Geçiş & Efektler',
-        sub: 'Kompozisyon',
-        tag: 'Motion Fx',
-        featured: false,
-        ...getVideoAsset('videos/motion-design/transitions-fx'),
-    },
-    {
-        id: 7,
-        title: 'Logo & Marka',
-        sub: 'Intro Animasyonu',
-        tag: 'Brand Motion',
-        featured: false,
-        ...getVideoAsset('videos/motion-design/logo-brand'),
-    },
-    {
-        id: 8,
+        id: 9,
         title: 'Maprix — Profil Analizi',
         sub: 'Veri Görselleştirme',
         tag: 'Data Motion',
@@ -230,17 +262,15 @@ export const VIDEO_VAULT_VIDEOS = [
     { id: 2, titleKey: 'videoShowcase.videos.export11', ...getVideoAsset('videos/vault/export-11') },
     { id: 3, titleKey: 'videoShowcase.videos.export15', ...getVideoAsset('videos/vault/export-15') },
     { id: 4, titleKey: 'videoShowcase.videos.export10', ...getVideoAsset('videos/vault/export-10') },
-    { id: 5, titleKey: 'videoShowcase.videos.export09', ...getVideoAsset('videos/vault/export-09') },
-    { id: 6, titleKey: 'videoShowcase.videos.export03', ...getVideoAsset('videos/vault/export-03') },
-    { id: 7, titleKey: 'videoShowcase.videos.export18', ...getVideoAsset('videos/vault/export-18') },
-    { id: 8, titleKey: 'videoShowcase.videos.export06', ...getVideoAsset('videos/vault/export-06') },
-    { id: 9, titleKey: 'videoShowcase.videos.export02', ...getVideoAsset('videos/vault/export-02') },
-    { id: 10, titleKey: 'videoShowcase.videos.export16', ...getVideoAsset('videos/vault/export-16') },
-    { id: 11, titleKey: 'videoShowcase.videos.export12', ...getVideoAsset('videos/vault/export-12') },
-    { id: 12, titleKey: 'videoShowcase.videos.export05', ...getVideoAsset('videos/vault/export-05') },
-    { id: 13, titleKey: 'videoShowcase.videos.export17', ...getVideoAsset('videos/vault/export-17') },
-    { id: 14, titleKey: 'videoShowcase.videos.export07', ...getVideoAsset('videos/vault/export-07') },
-    { id: 15, titleKey: 'videoShowcase.videos.export13', ...getVideoAsset('videos/vault/export-13') },
-    { id: 16, titleKey: 'videoShowcase.videos.export08', ...getVideoAsset('videos/vault/export-08') },
-    { id: 17, titleKey: 'videoShowcase.videos.export14', ...getVideoAsset('videos/vault/export-14') },
+    { id: 5, titleKey: 'videoShowcase.videos.export03', ...getVideoAsset('videos/vault/export-03') },
+    { id: 6, titleKey: 'videoShowcase.videos.export18', ...getVideoAsset('videos/vault/export-18') },
+    { id: 7, titleKey: 'videoShowcase.videos.export06', ...getVideoAsset('videos/vault/export-06') },
+    { id: 8, titleKey: 'videoShowcase.videos.export02', ...getVideoAsset('videos/vault/export-02') },
+    { id: 9, titleKey: 'videoShowcase.videos.export16', ...getVideoAsset('videos/vault/export-16') },
+    { id: 10, titleKey: 'videoShowcase.videos.export12', ...getVideoAsset('videos/vault/export-12') },
+    { id: 11, titleKey: 'videoShowcase.videos.export05', ...getVideoAsset('videos/vault/export-05') },
+    { id: 12, titleKey: 'videoShowcase.videos.export17', ...getVideoAsset('videos/vault/export-17') },
+    { id: 13, titleKey: 'videoShowcase.videos.export07', ...getVideoAsset('videos/vault/export-07') },
+    { id: 14, titleKey: 'videoShowcase.videos.export13', ...getVideoAsset('videos/vault/export-13') },
+    { id: 15, titleKey: 'videoShowcase.videos.export14', ...getVideoAsset('videos/vault/export-14') },
 ]

@@ -13,16 +13,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Font with display=swap for instant text rendering -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- CRITICAL: Preload LCP Images (Hero Profile Picture) -->
-  <!-- Mobile & Desktop (Same image used) -->
-  <link rel="preload" as="image" href="/gorseller/profil/ppwebp1.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/gorseller/profil/pp-sm.webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/gorseller/profil/pp-lg.webp" media="(min-width: 769px)" fetchpriority="high">
 </head>
 
 <body>
   <script>
-    // Scroll to top on page load - before React
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }

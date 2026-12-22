@@ -9,9 +9,9 @@ import { useActiveSection, usePrefersReducedMotion } from '../../hooks'
 
 const sections = [
     { id: 'about', labelKey: 'nav.about' },
+    { id: 'portfolio', labelKey: 'nav.work' },
     { id: 'skills', labelKey: 'nav.skills' },
     { id: 'services', labelKey: 'nav.services' },
-    { id: 'portfolio', labelKey: 'nav.work' },
     { id: 'contact', labelKey: 'nav.contact' }
 ]
 

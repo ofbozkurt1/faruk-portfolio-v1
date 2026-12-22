@@ -33,8 +33,71 @@
     },
     "portfolio": {
         "title": "Portfolio",
+        "hubSubtitle": "From concept to screen: visuals, video, and motion.",
+        "stackTitle": "Social Media & Brand Projects",
+        "stackSubtitle": "Featured social media designs for brands.",
         "explore": "VIEW PROJECT",
-        "exploreSpin": "VIEW · PROJECT · VIEW · PROJECT ·"
+        "exploreSpin": "VIEW · PROJECT · VIEW · PROJECT ·",
+        "menuTitle": "Explore & Menu",
+        "quickExplore": "QUICK EXPLORE",
+        "viewFullGallery": "View Full Gallery",
+        "selectedProjects": "100+ Selected Projects",
+        "circleText": "• EXPLORE PROJECTS • ALL WORK",
+        "stats": {
+            "projects": "Projects",
+            "clients": "Clients",
+            "categories": "Categories"
+        },
+        "menu": {
+            "motionPosters": { "label": "Motion Posters", "tag": "9:16 Poster" },
+            "verticalVideo": { "label": "Vertical Video Edits", "tag": "Reels & Cut" },
+            "adCreatives": { "label": "Ad Creatives", "tag": "E-Commerce" },
+            "socialGrid": { "label": "Social Media Grid", "tag": "Posts & Feed" }
+        },
+        "mosaic": {
+            "visualProject": "Visual project",
+            "adCreative": "Ad creative",
+            "verticalShowcase": "Vertical showcase",
+            "motionGraphics": "Motion graphics",
+            "verticalVideoEdit": "Vertical video edit",
+            "verticalMotionPoster": "Motion poster",
+            "socialMedia": "Social media"
+        }
+    },
+    "motionDesign": {
+        "title": "Motion Design",
+        "subtitle": "2D & 3D animation, kinetic typography, UI motion.",
+        "stats": {
+            "animations": "Animations",
+            "motion": "Motion",
+            "quality": "Quality"
+        },
+        "items": {
+            "1": { "title": "Moonla", "sub": "SaaS Promo" },
+            "2": { "title": "Moonla — Campaign", "sub": "SaaS Promo" },
+            "3": { "title": "Moonla — Web Design", "sub": "UI / Motion" },
+            "4": { "title": "Visoft", "sub": "Brand Film" },
+            "5": { "title": "Visoft — Product Showcase", "sub": "SaaS Motion" },
+            "6": { "title": "Visoft — Concept", "sub": "Motion Design" },
+            "7": { "title": "Maprix — Rank Tracker", "sub": "Product Showcase" },
+            "8": { "title": "Maprix — Review Studio", "sub": "Feature Highlight" },
+            "9": { "title": "Maprix — Profile Analytics", "sub": "Data Visualization" }
+        }
+    },
+    "videoEdit": {
+        "title": "Video Edit",
+        "subtitle": "Rhythm, color grading, and story pacing.",
+        "stats": {
+            "edits": "Edits",
+            "quality": "Cinematic",
+            "social": "& Social"
+        },
+        "items": {
+            "1": { "title": "Pacing & Rhythm", "sub": "Video Edit 01" },
+            "2": { "title": "Color & Mood", "sub": "Video Edit 02" },
+            "3": { "title": "Reels & Content", "sub": "Video Edit 03" },
+            "4": { "title": "Promo & Story", "sub": "Video Edit 04" }
+        }
     },
     "skills": {
         "title": "Skills",
@@ -87,9 +150,6 @@
         "description": "Short-form video edits and brand content created for different industries.",
         "previousVideo": "Previous video",
         "nextVideo": "Next video",
-        "subtitle": "Vertical stories that captivate",
-        "workLabel": "Video Project",
-        "holdToWatch": "HOLD · WATCH FULL · HOLD ·",
         "videos": {
             "export01": "Event",
             "export02": "Brand Promotion",
@@ -97,8 +157,6 @@
             "export05": "Corporate",
             "export06": "Commercial Property",
             "export07": "Event",
-            "export08": "Motion",
-            "export09": "Motion",
             "export10": "Commercial & Residential",
             "export11": "Preschool",
             "export12": "Product",
@@ -108,41 +166,6 @@
             "export16": "Video Edit",
             "export17": "Video Edit",
             "export18": "Video Edit"
-        },
-        "categories": {
-            "hype": {
-                "tab": "Hype",
-                "title": "CONCERTS & EVENTS",
-                "desc": "High-energy edits that bring the rhythm of the atmosphere to the screen.",
-                "client": "Akdeniz Events",
-                "year": "2025",
-                "videos": {
-                    "v1": "Concert",
-                    "v2": "Night Life"
-                }
-            },
-            "commercial": {
-                "tab": "Commercial",
-                "title": "PROMOTIONAL FILMS",
-                "desc": "Video productions highlighting the brand's soul and the experience offered.",
-                "client": "Kumrualtı & Jupp Jewelry",
-                "year": "2025",
-                "videos": {
-                    "v1": "Brand Story",
-                    "v2": "Grand Opening"
-                }
-            },
-            "aerial": {
-                "tab": "Drone",
-                "title": "DRONE & LOCATION",
-                "desc": "Creative location videos transforming transportation into a visual experience.",
-                "client": "Jupp Jewelry & Kumrualtı",
-                "year": "2025",
-                "videos": {
-                    "v1": "City Flyover",
-                    "v2": "Nature Shot"
-                }
-            }
         }
     },
     "ecommerceShowcase": {
@@ -155,9 +178,7 @@
     },
     "motionShowcase": {
         "title": "Motion Posters",
-        "description": "Concert and event posters that bring static designs to life for digital screens.",
-        "featuredTitle": "DYNAMIC VIDEOS",
-        "featuredDescription": "Optimized CDN delivery for high-bitrate motion work"
+        "description": "Concert and event posters that bring static designs to life for digital screens."
     },
     "instagramShowcase": {
         "posts": "Posts",
@@ -168,17 +189,19 @@
         "bioLine2": "I design to make your brand stand out.",
         "bioLine3": "Ready to stand out? Let's work together.",
         "follow": "Follow",
-        "profileAlt": "graphic.faruk profile"
+        "profileAlt": "grafikfaruk profile",
+        "reelsTab": "Reels",
+        "postsTab": "Posts",
+        "reels": {
+            "kineticTypo": "Kinetic Typography Reels",
+            "transitionsFx": "Transitions & FX Reels",
+            "logoBrand": "Logo & Brand Reels"
+        }
     },
     "contact": {
         "title": "LET'S DESIGN TOGETHER",
         "subtitle": "Have a project in mind?",
         "email": "work@ofbozkurt.com",
-        "copyright": "© 2026 Ömer Faruk Bozkurt. All rights reserved."
-    },
-    "footer": {
-        "rights": "All rights reserved.",
-        "designed": "Design",
         "copyright": "© 2026 Ömer Faruk Bozkurt. All rights reserved."
     },
     "caseStudy": {
@@ -188,12 +211,6 @@
         "role": "Role",
         "deliverables": "Deliverables",
         "toolkit": "Toolkit",
-        "visualIdentity": "Visual Identity",
-        "brandMark": "Brand Mark",
-        "colorPalette": "Color Palette",
-        "typography": "Typography",
-        "gallery": "Gallery",
-        "featured": "Featured",
         "posts": "Posts",
         "stories": "Stories"
     },

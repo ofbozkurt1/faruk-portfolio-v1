@@ -1,4 +1,5 @@
 ﻿import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { getAdaptiveRootMargin, useAutoSnapCarousel, useIsMobileViewport, useNearViewport, usePrefersReducedMotion } from '../../hooks'
 import { getImageAsset } from '../../config/media'
@@ -10,26 +11,6 @@ const BLANK_IMAGE_SRC = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAA
 const MARQUEE_CARD_WIDTH = 400
 const MARQUEE_GAP = 48
 const MARQUEE_SET_WIDTH = ECOMMERCE_HERO_ORDER.length * (MARQUEE_CARD_WIDTH + MARQUEE_GAP)
-
-const MARQUEE_STYLE = `
-  @keyframes marqueeScroll {
-    0%   { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(var(--ec-marquee-distance), 0, 0); }
-  }
-  .ec-marquee-track {
-    animation: marqueeScroll 42s linear infinite;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-    backface-visibility: hidden;
-  }
-  .ec-marquee-track:hover {
-    animation-play-state: paused;
-  }
-  .ec-marquee-track-paused {
-    animation-play-state: paused !important;
-    will-change: auto;
-  }
-`
 
 const DeferredImage = memo(function DeferredImage({
     src,
@@ -57,7 +38,7 @@ const DeferredImage = memo(function DeferredImage({
                 alt={alt}
                 loading="lazy"
                 decoding="async"
-                fetchPriority={priority ? 'high' : 'low'}
+                {...(priority ? { fetchpriority: 'high' } : {})}
                 width={width}
                 height={height}
                 className={className}
@@ -213,8 +194,6 @@ export default function EcommerceShowcase() {
 
     return (
         <section id="ecommerce" className="relative w-full overflow-hidden pb-10 pt-12 md:pt-20">
-            <style>{MARQUEE_STYLE}</style>
-
             <div className="mb-8 px-4 text-center md:mb-12 md:px-8">
                 <div className="mb-4 flex items-center justify-center gap-3 md:mb-6 md:gap-6">
                     <div
@@ -299,15 +278,15 @@ export default function EcommerceShowcase() {
                 </button>
             </div>
 
-            {showExpandedGrid && (
+            {showExpandedGrid && createPortal(
                 <div
-                    className="fixed inset-0 z-[9999] overflow-y-auto overflow-x-hidden bg-black/95 px-4 py-6 backdrop-blur-[1px] md:px-8 md:py-10"
+                    className="fixed inset-0 z-[9999] overflow-y-auto overflow-x-hidden bg-[#050505] px-4 py-6 md:px-8 md:py-10"
                     data-lenis-prevent="true"
                     style={{ WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain', touchAction: 'pan-y' }}
                     onClick={closeExpandedGrid}
                 >
                     <div className="mx-auto max-w-7xl" onClick={(event) => event.stopPropagation()}>
-                        <div className="sticky top-0 z-20 mb-6 flex items-center justify-between rounded-2xl border border-white/10 bg-black/75 px-4 py-4 backdrop-blur-xl md:px-5">
+                        <div className="sticky top-0 z-20 mb-6 flex items-center justify-between rounded-2xl border border-white/10 bg-[#0d0d10] px-4 py-4 md:px-5">
                             <div>
                                 <h3 className="text-base tracking-wide text-gray-100 md:text-xl" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
                                     {t('ecommerceShowcase.galleryTitle', 'E-Ticaret Proje Galerisi')}
@@ -346,7 +325,8 @@ export default function EcommerceShowcase() {
                             ))}
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </section>
     )

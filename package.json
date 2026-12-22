@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "media:optimize": "node scripts/optimize-media.mjs",
-    "media:upload": "node scripts/upload-r2.mjs"
+    "media:upload": "node scripts/upload-r2.mjs",
+    "media:sync": "node scripts/sync-media.mjs"
   },
   "dependencies": {
     "@studio-freight/lenis": "^1.0.42",

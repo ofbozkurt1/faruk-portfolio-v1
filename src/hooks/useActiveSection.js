@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const SECTION_IDS = ['about', 'skills', 'services', 'portfolio', 'contact']
+const SECTION_IDS = ['about', 'portfolio', 'skills', 'services', 'contact']
 
 let activeSection = 'about'
 let frameId = null

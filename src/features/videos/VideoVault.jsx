@@ -5,7 +5,7 @@
  */
 
 import { useRef, useEffect, memo, useState, useMemo, useCallback } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { getAdaptiveRootMargin, useIsMobileViewport, usePrefersReducedMotion } from '../../hooks'
 import { VIDEO_VAULT_VIDEOS } from '../../data/mediaCatalog'
@@ -16,7 +16,6 @@ const VideoCard = memo(function VideoCard({
     isMobileViewport,
     video,
 }) {
-    const { t } = useTranslation()
     const prefersReducedMotion = usePrefersReducedMotion()
     const ref = useRef(null)
     const videoRef = useRef(null)
@@ -115,26 +114,8 @@ const VideoCard = memo(function VideoCard({
                 >
                     {video.title}
                 </span>
-
-                <div className="flex-shrink-0 relative w-14 h-14 flex items-center justify-center md:hidden">
-                    <svg className={`absolute inset-0 w-14 h-14 ${prefersReducedMotion ? '' : 'animate-[spin_8s_linear_infinite]'}`} viewBox="0 0 100 100">
-                        <defs>
-                            <path id={`videoCirclePath-${video.id}`} d="M 50,50 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" />
-                        </defs>
-                        <text className="fill-white/50" style={{ fontSize: '9px', letterSpacing: '0.12em', fontWeight: 500 }}>
-                            <textPath href={`#videoCirclePath-${video.id}`}>
-                                {t('videoShowcase.holdToWatch')}
-                            </textPath>
-                        </text>
-                    </svg>
-                    <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M8 5v14l11-7z" />
-                        </svg>
-                    </div>
-                </div>
             </div>
-            <motion.div
+            <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: (isMobileViewport ? isActive : isInView) ? 0 : 1 }}
                 style={{
@@ -169,7 +150,7 @@ const VideoCard = memo(function VideoCard({
                         }}
                     />
                 </div>
-            </motion.div>
+            </m.div>
         </div>
     )
 })
@@ -312,68 +293,38 @@ function MobileVideoCarousel({ groups, isMobileViewport }) {
     return (
         <div className="md:hidden">
             <div className="flex justify-center mb-6">
-                <div className="flex gap-1 p-1 rounded-full bg-zinc-900/80 border border-white/10 backdrop-blur-md">
+                <div className="flex gap-1 p-1 rounded-full bg-zinc-900 border border-white/10">
                     {groups.map((group, idx) => (
                         <button
                             key={group.id}
+                            type="button"
                             onClick={() => handleTabClick(idx)}
-                            className={`relative min-h-[44px] px-3 py-1.5 rounded-full text-[10px] font-medium whitespace-nowrap transition-colors duration-300 ${activeCategory === idx ? 'text-black' : 'text-white/60 hover:text-white'
-                                }`}
+                            className={`relative min-h-[44px] px-4 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap transition-all duration-300 ${
+                                activeCategory === idx ? 'bg-white text-black shadow-lg' : 'text-white/60 hover:text-white'
+                            }`}
                             style={{ WebkitTapHighlightColor: 'transparent' }}
                         >
-                            {activeCategory === idx && (
-                                <motion.div
-                                    layoutId="activeTab"
-                                    className="absolute inset-0 bg-white rounded-full shadow-lg"
-                                    transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                                />
-                            )}
-                            <span className="relative z-10">{group.tabLabel}</span>
+                            {group.tabLabel}
                         </button>
                     ))}
                 </div>
             </div>
 
-            <div className="relative w-full px-4">
-                <button
-                    onClick={goToPrev}
-                    aria-label={t('videoShowcase.previousVideo')}
-                    className="absolute -left-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-start opacity-50 transition-transform active:scale-90"
-                >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M15 18l-6-6 6-6" />
-                    </svg>
-                </button>
-
-                <button
-                    onClick={goToNext}
-                    aria-label={t('videoShowcase.nextVideo')}
-                    className="absolute -right-6 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-end opacity-50 transition-transform active:scale-90"
-                >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9 18l6-6-6-6" />
-                    </svg>
-                </button>
-
+            <div className="relative w-full">
                 <div
                     ref={scrollRef}
                     onScroll={handleScroll}
                     onTouchStart={handleTouchStart}
                     onTouchEnd={handleTouchEnd}
-                    className="touch-scroll-native flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
-                    style={{ touchAction: 'pan-x' }}
+                    className="touch-scroll-native flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-4"
                 >
                     {allVideos.map((video, idx) => {
                         const isActive = idx === activeIndex
-                        const isNeighbor = idx === activeIndex - 1 || idx === activeIndex + 1
-                        const isLoopNeighbor =
-                            (activeIndex === 0 && idx === allVideos.length - 1) ||
-                            (activeIndex === allVideos.length - 1 && idx === 0)
 
                         return (
-                            <div key={video.id} className="flex-shrink-0 snap-center w-full px-2">
+                            <div key={video.id} className="flex-shrink-0 snap-center w-full px-1">
                                 <VideoCard
-                                    forceLoad={isActive || isNeighbor || isLoopNeighbor}
+                                    forceLoad={isActive}
                                     isActive={isActive}
                                     isMobileViewport={isMobileViewport}
                                     video={video}
@@ -384,16 +335,32 @@ function MobileVideoCarousel({ groups, isMobileViewport }) {
                 </div>
             </div>
 
-            <div className="flex justify-center mt-6">
-                <div className="flex items-center gap-2 px-4 h-9 rounded-full bg-zinc-900 border border-white/10 shadow-lg backdrop-blur-md">
-                    {allVideos.map((video, idx) => (
-                        <div
-                            key={video.id}
-                            className={`h-1.5 rounded-full transition-all duration-300 cursor-default ${activeIndex === idx ? 'w-6 bg-white' : 'w-1.5 bg-white/30'
-                                }`}
-                        />
-                    ))}
+            <div className="mt-5 flex items-center justify-center gap-3 px-4">
+                <button
+                    type="button"
+                    onClick={goToPrev}
+                    aria-label={t('videoShowcase.previousVideo')}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-zinc-900 text-white/80 transition-transform active:scale-90"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div className="flex h-11 min-w-[108px] items-center justify-center rounded-full border border-white/10 bg-zinc-900 px-5 font-mono text-xs tracking-[0.2em] text-white/80 tabular-nums">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(allVideos.length).padStart(2, '0')}
                 </div>
+
+                <button
+                    type="button"
+                    onClick={goToNext}
+                    aria-label={t('videoShowcase.nextVideo')}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-zinc-900 text-white/80 transition-transform active:scale-90"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
             </div>
         </div>
     )
@@ -445,7 +412,7 @@ const DesktopCarouselVideo = memo(function DesktopCarouselVideo({
     }, [shouldPlay])
 
     return (
-        <motion.article
+        <m.article
             initial={false}
             animate={position}
             variants={DESKTOP_CAROUSEL_VARIANTS}
@@ -486,7 +453,7 @@ const DesktopCarouselVideo = memo(function DesktopCarouselVideo({
                     {video.title}
                 </span>
             </div>
-        </motion.article>
+        </m.article>
     )
 })
 
@@ -733,7 +700,7 @@ export default function VideoVault() {
     return (
         <section className="pt-0 pb-10 md:pb-32 md:pt-12 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 md:px-6">
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -750,7 +717,7 @@ export default function VideoVault() {
                     <p className="mx-auto hidden max-w-2xl text-sm leading-relaxed text-white/50 md:block md:text-base">
                         {t('videoShowcase.description')}
                     </p>
-                </motion.div>
+                </m.div>
 
                 {isMobileViewport ? (
                     <MobileVideoCarousel groups={groups} isMobileViewport={isMobileViewport} />

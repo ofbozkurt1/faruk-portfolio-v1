@@ -41,20 +41,11 @@ async function listFiles(relDir) {
         .sort((a, b) => collator.compare(a.name, b.name))
 }
 
-function takeExact(files, expectedCount, label) {
-    if (files.length !== expectedCount) {
-        throw new Error(`Expected ${expectedCount} files in "${label}", found ${files.length}`)
+function requireNonEmpty(files, label) {
+    if (files.length === 0) {
+        throw new Error(`No source files found in "${label}"`)
     }
     return files
-}
-
-function findByPrefix(files, prefix, label) {
-    const normPrefix = nfc(prefix)
-    const match = files.find((f) => f.name.startsWith(normPrefix))
-    if (!match) {
-        throw new Error(`Missing file with prefix "${prefix}" in "${label}"`)
-    }
-    return match
 }
 
 function findExact(files, filename, label) {
@@ -78,37 +69,38 @@ async function buildManifest() {
         videoJobs.push({ srcPath, outRelBase })
     }
 
-    // 1. Novastra Posts (12)
+    // 1. Novastra Posts
     {
-        const files = takeExact(await listFiles('novastra-pst'), 12, 'novastra-pst')
-        const p1 = findExact(files, 'P1.png', 'novastra-pst')
-        const nm4 = findExact(files, 'N&M Post 4 (Sıradan İmaj Kaybettirir) Post 1.png', 'novastra-pst')
-        const rest = files.filter((f) => f !== p1 && f !== nm4)
-        const ordered = [p1, nm4, ...rest]
+        const files = requireNonEmpty(await listFiles('novastra-pst'), 'novastra-pst')
+        const p1 = files.find((f) => f.name === nfc('P1.png'))
+        const nm4 = files.find((f) => f.name === nfc('N&M Post 4 (Sıradan İmaj Kaybettirir) Post 1.png'))
+        const pinned = [p1, nm4].filter(Boolean)
+        const rest = files.filter((f) => !pinned.includes(f))
+        const ordered = [...pinned, ...rest]
         ordered.forEach((file, i) => addImage(file.absPath, `projects/novastra/pst${i + 1}`))
     }
 
-    // 2. Novastra Stories (8 single + 1 triple panoramic)
+    // 2. Novastra Stories
     {
-        const files = takeExact(await listFiles('novastra-str'), 9, 'novastra-str')
-        const triple = findExact(files, 'STORY 3 LÜ.png', 'novastra-str')
-        addImage(triple.absPath, 'projects/novastra/3str', true)
+        const files = requireNonEmpty(await listFiles('novastra-str'), 'novastra-str')
+        const triple = files.find((f) => f.name === nfc('STORY 3 LÜ.png'))
+        if (triple) addImage(triple.absPath, 'projects/novastra/3str', true)
         const singles = files.filter((f) => f !== triple)
         singles.forEach((file, i) => addImage(file.absPath, `projects/novastra/str${i + 1}`))
     }
 
-    // 3. Google Yorumlar Posts (10) & Stories (4)
+    // 3. Google Yorumlar Posts & Stories
     {
-        const posts = takeExact(await listFiles('google-pst'), 10, 'google-pst')
+        const posts = requireNonEmpty(await listFiles('google-pst'), 'google-pst')
         posts.forEach((file, i) => addImage(file.absPath, `projects/googleyorumlar/pst${i + 1}`))
 
-        const stories = takeExact(await listFiles('google-str'), 4, 'google-str')
+        const stories = requireNonEmpty(await listFiles('google-str'), 'google-str')
         stories.forEach((file, i) => addImage(file.absPath, `projects/googleyorumlar/str${i + 1}`))
     }
 
-    // 4. Adana Napoli (1 triple panoramic + 2 posts + 5 stories)
+    // 4. Adana Napoli (triple panoramic + posts + stories)
     {
-        const files = takeExact(await listFiles('adana napoli'), 8, 'adana napoli')
+        const files = requireNonEmpty(await listFiles('adana napoli'), 'adana napoli')
         const triple = findExact(files, 'adana napoli 3 lü str.png', 'adana napoli')
         addImage(triple.absPath, 'projects/adananapoli/3pst1', true)
 
@@ -131,66 +123,66 @@ async function buildManifest() {
         })
     }
 
-    // 5. Viva Rent A Car (3)
+    // 5. Viva Rent A Car
     {
-        const files = takeExact(await listFiles('vivia rent'), 3, 'vivia rent')
+        const files = requireNonEmpty(await listFiles('vivia rent'), 'vivia rent')
         files.forEach((file, i) => addImage(file.absPath, `projects/vivacar/pst${i + 1}`))
     }
 
-    // 6. Hacı Hakkı Usta (5 posts + 3 stories)
+    // 6. Hacı Hakkı Usta
     {
-        const files = takeExact(await listFiles('Hacı Hakkı Usta'), 8, 'Hacı Hakkı Usta')
-        for (let i = 1; i <= 5; i++) {
-            const file = findExact(files, `Hacı Hakkı Usta Post ${i}.png`, 'Hacı Hakkı Usta')
-            addImage(file.absPath, `projects/hacihakkiusta/pst${i}`)
-        }
-        for (let i = 1; i <= 3; i++) {
-            const file = findExact(files, `Hacı Hakkı Usta Story ${i}.png`, 'Hacı Hakkı Usta')
-            addImage(file.absPath, `projects/hacihakkiusta/str${i}`)
-        }
+        const files = requireNonEmpty(await listFiles('Hacı Hakkı Usta'), 'Hacı Hakkı Usta')
+        const posts = files.filter((f) => f.name.includes('Post'))
+        const stories = files.filter((f) => f.name.includes('Story'))
+        posts.forEach((file, i) => addImage(file.absPath, `projects/hacihakkiusta/pst${i + 1}`))
+        stories.forEach((file, i) => addImage(file.absPath, `projects/hacihakkiusta/str${i + 1}`))
     }
 
-    // 7. Luna Mobilya (9)
+    // 7. Luna Mobilya
     {
-        const files = takeExact(await listFiles('Luna Mobilya'), 9, 'Luna Mobilya')
+        const files = requireNonEmpty(await listFiles('Luna Mobilya'), 'Luna Mobilya')
         files.forEach((file, i) => addImage(file.absPath, `projects/luna-mobilya/pst${i + 1}`))
     }
 
-    // 8. E-Ticaret (25)
+    // 8. E-Ticaret
     {
-        const aura = takeExact(await listFiles('E ticaret/Aura Kulaklık Tasarımları'), 6, 'Aura')
+        const aura = requireNonEmpty(await listFiles('E ticaret/Aura Kulaklık Tasarımları'), 'Aura')
         aura.forEach((file, i) => addImage(file.absPath, `ecommerce/aurakulaklik/pst${i + 1}`))
 
-        const lynxa = takeExact(await listFiles('E ticaret/Lynxa Skin Ürün Tasarımları'), 3, 'Lynxa')
+        const lynxa = requireNonEmpty(await listFiles('E ticaret/Lynxa Skin Ürün Tasarımları'), 'Lynxa')
         lynxa.forEach((file, i) => addImage(file.absPath, `ecommerce/lynxaskin/pst${i + 1}`))
 
-        const rox = takeExact(await listFiles('E ticaret/Rox Hair Saç Bakım Serumu Tasarımları'), 4, 'Rox Hair')
+        const rox = requireNonEmpty(await listFiles('E ticaret/Rox Hair Saç Bakım Serumu Tasarımları'), 'Rox Hair')
         rox.forEach((file, i) => addImage(file.absPath, `ecommerce/roxhair/pst${i + 1}`))
 
-        const velor = takeExact(await listFiles('E ticaret/Velor Saat Tasarımları'), 4, 'Velor')
+        const velor = requireNonEmpty(await listFiles('E ticaret/Velor Saat Tasarımları'), 'Velor')
         velor.forEach((file, i) => addImage(file.absPath, `ecommerce/velorsaat/pst${i + 1}`))
 
-        const veltor = takeExact(await listFiles('E ticaret/Veltor Traş Tasarımlar'), 6, 'Veltor')
+        const veltor = requireNonEmpty(await listFiles('E ticaret/Veltor Traş Tasarımlar'), 'Veltor')
         veltor.forEach((file, i) => addImage(file.absPath, `ecommerce/veltortras/pst${i + 1}`))
 
-        const zaya = takeExact(await listFiles('E ticaret/Zaya Çanta'), 2, 'Zaya')
+        const zaya = requireNonEmpty(await listFiles('E ticaret/Zaya Çanta'), 'Zaya')
         zaya.forEach((file, i) => addImage(file.absPath, `ecommerce/zayacanta/pst${i + 1}`))
     }
 
-    // 9. Instagram (6)
+    // 9. Instagram
     {
-        const files = takeExact(await listFiles('İnstagram'), 6, 'İnstagram')
+        const files = requireNonEmpty(await listFiles('İnstagram'), 'İnstagram')
         files.forEach((file, i) => addImage(file.absPath, `instagram/pst${i + 1}`))
     }
 
-    // 10. Motion Design Videos (8) + Video Edits (4)
+    // 10. Motion Design Videos + Video Edits
     {
-        const files = takeExact(await listFiles('Videolar'), 12, 'Videolar')
+        const files = requireNonEmpty(await listFiles('Videolar'), 'Videolar')
         const motionMap = [
             ['Moonla 1080_1.webm', 'videos/motion-design/moonla'],
+            ['Moonla 2.mp4', 'videos/motion-design/moonla-2'],
+            ['Moonla-Web-Tasarim-v2-Muzik-Efekt.mp4', 'videos/motion-design/moonla-web-tasarim'],
+            ['visoft 4k.mp4', 'videos/motion-design/visoft'],
+            ['Visoft 2.mp4', 'videos/motion-design/visoft-2'],
+            ['VS-002-V1-20261221-222121.mp4', 'videos/motion-design/visoft-reel'],
             ['Maprix Rank Tracker Video 4K_4.webm', 'videos/motion-design/maprix-rank-tracker'],
             ['2.webm', 'videos/motion-design/kinetic-typo'],
-            ['q3_1.webm', 'videos/motion-design/dynamic-ui'],
             ['Maprix Yorum Stüdyosu Video F1 4K_1.webm', 'videos/motion-design/maprix-review-studio'],
             ['3.webm', 'videos/motion-design/transitions-fx'],
             ['1.webm', 'videos/motion-design/logo-brand'],
@@ -206,9 +198,9 @@ async function buildManifest() {
         }
     }
 
-    // 11. Motion Posters (4)
+    // 11. Motion Posters
     {
-        const files = takeExact(await listFiles('Videolar/Hareketli Afişler'), 4, 'Hareketli Afişler')
+        const files = requireNonEmpty(await listFiles('Videolar/Hareketli Afişler'), 'Hareketli Afişler')
         const posterMap = [
             ['Yener Çevik Konser Afişi (Webm).webm', 'videos/motion-posters/yener-cevik'],
             ['Aykut Elmas Dj Afişi (Webm).webm', 'videos/motion-posters/aykut'],
@@ -221,21 +213,21 @@ async function buildManifest() {
         }
     }
 
-    // 12. Video Vault (17)
+    // 12. Video Vault
     {
-        const files = takeExact(await listFiles('Videolar/videolar-cikti-bitrate'), 17, 'videolar-cikti-bitrate')
-        const exportNumbers = ['01', '02', '03', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18']
-        for (const num of exportNumbers) {
-            const file = findByPrefix(files, `EXPORT_${num}_`, 'videolar-cikti-bitrate')
-            addVideo(file.absPath, `videos/vault/export-${num}`)
+        const files = requireNonEmpty(await listFiles('Videolar/videolar-cikti-bitrate'), 'videolar-cikti-bitrate')
+        for (const file of files) {
+            const match = file.name.match(/^EXPORT_(\d+)_/i)
+            if (match) {
+                const num = match[1].padStart(2, '0')
+                if (num === '08' || num === '09') continue
+                addVideo(file.absPath, `videos/vault/export-${num}`)
+            }
         }
     }
 
-    if (imageJobs.length !== 94) {
-        throw new Error(`Expected 94 image jobs, got ${imageJobs.length}`)
-    }
-    if (videoJobs.length !== 33) {
-        throw new Error(`Expected 33 video jobs, got ${videoJobs.length}`)
+    if (imageJobs.length === 0 || videoJobs.length === 0) {
+        throw new Error(`Incomplete media manifest: ${imageJobs.length} images, ${videoJobs.length} videos`)
     }
 
     return { imageJobs, videoJobs }

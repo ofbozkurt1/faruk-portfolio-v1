@@ -4,7 +4,7 @@
  * Slow-in, fast-out easing for dynamic feel
  */
 
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguageTransitionStore } from '../../stores/languageTransitionStore'
@@ -65,7 +65,7 @@ export default function WipeTransition() {
     return (
         <AnimatePresence>
             {isTransitioning && (
-                <motion.div
+                <m.div
                     key="wipe"
                     variants={wipeVariants}
                     initial="initial"
@@ -84,7 +84,7 @@ export default function WipeTransition() {
                     }}
                 >
                     {/* Corner accent - Top Left */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.15 }}
                         transition={{ duration: 0.3 }}
@@ -99,10 +99,10 @@ export default function WipeTransition() {
                         }}
                     >
                         OFB PORTFOLIO
-                    </motion.div>
+                    </m.div>
 
                     {/* Corner accent - Top Right */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.15 }}
                         transition={{ duration: 0.3 }}
@@ -117,20 +117,20 @@ export default function WipeTransition() {
                         }}
                     >
                         {lang?.code}
-                    </motion.div>
+                    </m.div>
 
                     {/* Flag with scale animation */}
-                    <motion.span
+                    <m.span
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.3, delay: 0.15, ease: 'backOut' }}
                         style={{ fontSize: 56, marginBottom: 8 }}
                     >
                         {lang?.flag}
-                    </motion.span>
+                    </m.span>
 
                     {/* Language Name - Large */}
-                    <motion.span
+                    <m.span
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -143,11 +143,11 @@ export default function WipeTransition() {
                         }}
                     >
                         {lang?.name}
-                    </motion.span>
+                    </m.span>
 
                     {/* Decorative lines - Left and Right */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 24, marginBottom: 16 }}>
-                        <motion.div
+                        <m.div
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{ duration: 0.3, delay: 0.25 }}
@@ -158,15 +158,15 @@ export default function WipeTransition() {
                                 transformOrigin: 'right'
                             }}
                         />
-                        <motion.span
+                        <m.span
                             initial={{ opacity: 0, scale: 0 }}
                             animate={{ opacity: 0.6, scale: 1 }}
                             transition={{ duration: 0.2, delay: 0.28 }}
                             style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10 }}
                         >
                             ◆
-                        </motion.span>
-                        <motion.div
+                        </m.span>
+                        <m.div
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{ duration: 0.3, delay: 0.25 }}
@@ -180,7 +180,7 @@ export default function WipeTransition() {
                     </div>
 
                     {/* Subtitle */}
-                    <motion.span
+                    <m.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.5 }}
                         transition={{ duration: 0.3, delay: 0.3 }}
@@ -193,10 +193,10 @@ export default function WipeTransition() {
                         }}
                     >
                         {lang?.sub}
-                    </motion.span>
+                    </m.span>
 
                     {/* Bottom accent */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.1 }}
                         transition={{ duration: 0.3 }}
@@ -210,8 +210,8 @@ export default function WipeTransition() {
                         }}
                     >
                         2026
-                    </motion.div>
-                </motion.div>
+                    </m.div>
+                </m.div>
             )}
         </AnimatePresence>
     )

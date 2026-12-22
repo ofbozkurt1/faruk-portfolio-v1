@@ -23,7 +23,7 @@ export default function ResponsiveImage({
 
     const loading = priority ? 'eager' : 'lazy'
     const decoding = 'async'
-    const fetchPriority = priority ? 'high' : 'auto'
+    const priorityAttrs = priority ? { fetchpriority: 'high' } : {}
 
     useEffect(() => {
         setActiveSrc(src)
@@ -61,7 +61,7 @@ export default function ResponsiveImage({
                 sizes={sizes}
                 loading={loading}
                 decoding={decoding}
-                fetchPriority={fetchPriority}
+                {...priorityAttrs}
                 onError={() => {
                     if (fallbackSrc && activeSrc !== fallbackSrc) {
                         setActiveSrc(fallbackSrc)

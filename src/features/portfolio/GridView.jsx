@@ -5,7 +5,7 @@
 
 import { memo, useCallback, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import ResponsiveImage from '../../components/ui/ResponsiveImage'
 import { Footer } from '../../components/layout'
@@ -46,7 +46,7 @@ const BLANK_IMAGE_SRC = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAA
 
 const MetaItem = memo(function MetaItem({ label, value, delay = 0, brandColor = '#9333EA' }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay, duration: 0.5 }}
@@ -76,7 +76,7 @@ const MetaItem = memo(function MetaItem({ label, value, delay = 0, brandColor = 
             >
                 {value}
             </span>
-        </motion.div>
+        </m.div>
     )
 })
 
@@ -109,7 +109,7 @@ const DeferredResponsiveImage = memo(function DeferredResponsiveImage({
 
 const ImageCard = memo(function ImageCard({ src, avifSrc, alt, index, className }) {
     return (
-        <motion.div
+        <m.div
             className={className}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -135,7 +135,7 @@ const ImageCard = memo(function ImageCard({ src, avifSrc, alt, index, className 
                     display: 'block',
                 }}
             />
-        </motion.div>
+        </m.div>
     )
 })
 
@@ -149,7 +149,7 @@ const CombinedTripleCard = memo(function CombinedTripleCard({ src, avifSrc, alt,
     })
 
     return (
-        <motion.div
+        <m.div
             ref={ref}
             className={className}
             initial={{ opacity: 0, y: 40 }}
@@ -174,7 +174,6 @@ const CombinedTripleCard = memo(function CombinedTripleCard({ src, avifSrc, alt,
                                 alt={`${alt} Slice ${sliceIndex + 1}`}
                                 loading="lazy"
                                 decoding="async"
-                                fetchPriority={index < 2 ? 'high' : 'low'}
                                 width={sliceWidth}
                                 height={sliceHeight}
                                 className={[
@@ -187,7 +186,7 @@ const CombinedTripleCard = memo(function CombinedTripleCard({ src, avifSrc, alt,
                     </div>
                 ))}
             </div>
-        </motion.div>
+        </m.div>
     )
 })
 
@@ -331,16 +330,16 @@ function GridViewContent({ project, onClose }) {
     }, [onClose])
 
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] h-[100dvh] w-screen overflow-y-scroll overflow-x-hidden bg-[#0a0a0a] overscroll-y-none pointer-events-auto"
+            className="fixed inset-0 z-[9999] h-[100dvh] w-screen overflow-y-scroll overflow-x-hidden bg-[#050505] overscroll-y-none pointer-events-auto"
             data-lenis-prevent="true"
             onWheel={stopLenisEventPropagation}
             onTouchMove={stopLenisEventPropagation}
         >
-            <motion.button
+            <m.button
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 whileHover={{ scale: 1.1 }}
@@ -348,11 +347,11 @@ function GridViewContent({ project, onClose }) {
                 className="fixed top-8 right-4 md:top-6 md:right-6 z-[10000] w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/10 border border-white/10 cursor-pointer text-white flex items-center justify-center hover:bg-white/20 transition-colors"
             >
                 <CloseIcon className="md:w-5 md:h-5" />
-            </motion.button>
+            </m.button>
 
             <div className="min-h-full w-full px-6 md:px-[5%] py-8 md:py-12">
                 <div className="relative z-10 w-full max-w-[1400px] mx-auto">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.8 }}
@@ -385,7 +384,7 @@ function GridViewContent({ project, onClose }) {
                         />
 
                         <div style={{ position: 'relative', zIndex: 1 }}>
-                            <motion.span
+                            <m.span
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
@@ -401,9 +400,9 @@ function GridViewContent({ project, onClose }) {
                                 }}
                             >
                                 {translatedCategory}
-                            </motion.span>
+                            </m.span>
 
-                            <motion.h1
+                            <m.h1
                                 initial={{ opacity: 0, y: 30 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
@@ -422,10 +421,10 @@ function GridViewContent({ project, onClose }) {
                                 className="mb-6 md:mb-10"
                             >
                                 {translatedTitle}
-                            </motion.h1>
+                            </m.h1>
 
                             {description && (
-                                <motion.p
+                                <m.p
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.5 }}
@@ -437,19 +436,12 @@ function GridViewContent({ project, onClose }) {
                                     className="mx-0 md:mx-auto md:text-center block max-w-[650px] md:max-w-[1000px]"
                                 >
                                     {translatedDescription}
-                                </motion.p>
+                                </m.p>
                             )}
                         </div>
+                    </m.div>
 
-                        <style>{`
-                            @keyframes titleShine {
-                                0%, 100% { background-position: 0% 50%; }
-                                50% { background-position: 100% 50%; }
-                            }
-                        `}</style>
-                    </motion.div>
-
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 }}
@@ -486,7 +478,7 @@ function GridViewContent({ project, onClose }) {
                         <MetaItem label={t('caseStudy.services', 'Services')} value={translatedRole || 'Design'} delay={0.7} brandColor={brandColor} />
                         <MetaItem label={t('caseStudy.year', 'Year')} value={translatedYear} delay={0.8} brandColor={brandColor} />
 
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.9 }}
@@ -509,7 +501,7 @@ function GridViewContent({ project, onClose }) {
                             </span>
                             <div style={{ display: 'flex', gap: 10 }}>
                                 {techStack.map((tool) => (
-                                    <motion.div
+                                    <m.div
                                         key={tool}
                                         whileHover={{ scale: 1.15, y: -3 }}
                                         style={{
@@ -528,19 +520,18 @@ function GridViewContent({ project, onClose }) {
                                             alt={tool}
                                             loading="lazy"
                                             decoding="async"
-                                            fetchPriority="low"
                                             style={{ width: 22, height: 22 }}
                                             onError={(e) => {
                                                 e.target.style.display = 'none'
                                             }}
                                         />
-                                    </motion.div>
+                                    </m.div>
                                 ))}
                             </div>
-                        </motion.div>
-                    </motion.div>
+                        </m.div>
+                    </m.div>
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
@@ -638,12 +629,12 @@ function GridViewContent({ project, onClose }) {
                                 )}
                             </div>
                         )}
-                    </motion.div>
+                    </m.div>
                 </div>
 
                 <Footer id={`project-contact-${id}`} compact className="mt-16 md:mt-24" />
             </div>
-        </motion.div>
+        </m.div>
     )
 }
 

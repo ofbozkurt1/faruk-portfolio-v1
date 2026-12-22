@@ -33,8 +33,71 @@
     },
     "portfolio": {
         "title": "Portfolyo",
+        "hubSubtitle": "Fikirden ekrana: görsel, video ve hareket.",
+        "stackTitle": "Sosyal Medya & Marka Projeleri",
+        "stackSubtitle": "Markalar için öne çıkan sosyal medya tasarımları.",
         "explore": "PROJEYİ İNCELE",
-        "exploreSpin": "PROJEYİ · İNCELE · PROJEYİ · İNCELE ·"
+        "exploreSpin": "PROJEYİ · İNCELE · PROJEYİ · İNCELE ·",
+        "menuTitle": "Keşif & Menü",
+        "quickExplore": "HIZLI KEŞİF",
+        "viewFullGallery": "Tüm Galeriyi Gör",
+        "selectedProjects": "100+ Seçili Proje",
+        "circleText": "• PROJELERİ İNCELE • TÜM İŞLER",
+        "stats": {
+            "projects": "Proje",
+            "clients": "Müşteri",
+            "categories": "Kategori"
+        },
+        "menu": {
+            "motionPosters": { "label": "Motion Afişler", "tag": "9:16 Afiş" },
+            "verticalVideo": { "label": "Dikey Video Edit", "tag": "Reels & Kurgu" },
+            "adCreatives": { "label": "Reklam Kreatifleri", "tag": "E-Ticaret" },
+            "socialGrid": { "label": "Sosyal Medya Grid", "tag": "Post & Katalog" }
+        },
+        "mosaic": {
+            "visualProject": "Görsel proje",
+            "adCreative": "Reklam kreatifi",
+            "verticalShowcase": "Dikey vitrin",
+            "motionGraphics": "Hareketli grafikler",
+            "verticalVideoEdit": "Dikey video edit",
+            "verticalMotionPoster": "Dik motion afiş",
+            "socialMedia": "Sosyal medya"
+        }
+    },
+    "motionDesign": {
+        "title": "Motion Design",
+        "subtitle": "2D & 3D animasyon, kinetik tipografi, UI motion.",
+        "stats": {
+            "animations": "Animasyon",
+            "motion": "Motion",
+            "quality": "Kalite"
+        },
+        "items": {
+            "1": { "title": "Moonla", "sub": "SaaS Tanıtım" },
+            "2": { "title": "Moonla — Kampanya", "sub": "SaaS Tanıtım" },
+            "3": { "title": "Moonla — Web Tasarım", "sub": "UI / Motion" },
+            "4": { "title": "Visoft", "sub": "Marka Filmi" },
+            "5": { "title": "Visoft — Ürün Tanıtımı", "sub": "SaaS Motion" },
+            "6": { "title": "Visoft — Konsept", "sub": "Motion Tasarım" },
+            "7": { "title": "Maprix — Rank Tracker", "sub": "Ürün Tanıtımı" },
+            "8": { "title": "Maprix — Yorum Stüdyosu", "sub": "Özellik Tanıtımı" },
+            "9": { "title": "Maprix — Profil Analizi", "sub": "Veri Görselleştirme" }
+        }
+    },
+    "videoEdit": {
+        "title": "Video Edit",
+        "subtitle": "Ritim, renk ve hikaye kurgusu.",
+        "stats": {
+            "edits": "Kurgu",
+            "quality": "Sinematik",
+            "social": "& Sosyal"
+        },
+        "items": {
+            "1": { "title": "Kurgu & Ritim", "sub": "Video Edit 01" },
+            "2": { "title": "Renk & Duygu", "sub": "Video Edit 02" },
+            "3": { "title": "Reels & İçerik", "sub": "Video Edit 03" },
+            "4": { "title": "Tanıtım & Hikaye", "sub": "Video Edit 04" }
+        }
     },
     "skills": {
         "title": "Yetenekler",
@@ -87,9 +150,6 @@
         "description": "Farklı sektörler için hazırladığım kısa format video editleri ve marka içerikleri.",
         "previousVideo": "Önceki video",
         "nextVideo": "Sonraki video",
-        "subtitle": "Etkileyici dikey hikayeler",
-        "workLabel": "Video Projesi",
-        "holdToWatch": "BASILI TUT · TAM İZLE · BASILI TUT ·",
         "videos": {
             "export01": "Etkinlik",
             "export02": "Marka Tanıtımı",
@@ -97,8 +157,6 @@
             "export05": "Kurumsal",
             "export06": "Ticari Mülk",
             "export07": "Etkinlik",
-            "export08": "Motion",
-            "export09": "Motion",
             "export10": "Ticari Mülk & Konut",
             "export11": "Anaokulu",
             "export12": "Ürün",
@@ -108,41 +166,6 @@
             "export16": "Video Edit",
             "export17": "Video Edit",
             "export18": "Video Edit"
-        },
-        "categories": {
-            "hype": {
-                "tab": "Eğlence",
-                "title": "KONSER & ETKİNLİKLER",
-                "desc": "Atmosferin ritmini ekrana taşıyan yüksek enerjili kurgu.",
-                "client": "Akdeniz Etkinlik",
-                "year": "2025",
-                "videos": {
-                    "v1": "Konser",
-                    "v2": "Gece Hayatı"
-                }
-            },
-            "commercial": {
-                "tab": "Ticari",
-                "title": "TANITIM FİLMLERİ",
-                "desc": "Markanın ruhunu ve sunduğu deneyimi öne çıkaran, video prodüksiyonları.",
-                "client": "Kumrualtı & Jupp Takı",
-                "year": "2025",
-                "videos": {
-                    "v1": "Marka Hikayesi",
-                    "v2": "Açılış Lansmanı"
-                }
-            },
-            "aerial": {
-                "tab": "Drone",
-                "title": "DRONE & ADRES",
-                "desc": "Ulaşımı görsel bir deneyime dönüştüren yaratıcı konum videoları. ",
-                "client": "Jupp Takı & Kumrualtı",
-                "year": "2025",
-                "videos": {
-                    "v1": "Şehir Uçuşu",
-                    "v2": "Şehir Uçusu"
-                }
-            }
         }
     },
     "ecommerceShowcase": {
@@ -155,9 +178,7 @@
     },
     "motionShowcase": {
         "title": "Hareketli Afişler",
-        "description": "Statik tasarımları dijital ekranlar için harekete geçiren konser ve etkinlik afişleri.",
-        "featuredTitle": "DİNAMİK VİDEOLAR",
-        "featuredDescription": "Yüksek bitrate motion çalışmalarının optimize CDN teslimi"
+        "description": "Statik tasarımları dijital ekranlar için harekete geçiren konser ve etkinlik afişleri."
     },
     "instagramShowcase": {
         "posts": "Gönderi",
@@ -168,17 +189,19 @@
         "bioLine2": "Markanızın öne çıkması için tasarlıyorum.",
         "bioLine3": "Öne çıkmaya hazır mısınız? Birlikte çalışalım.",
         "follow": "Takip Et",
-        "profileAlt": "graphic.faruk profili"
+        "profileAlt": "grafikfaruk profili",
+        "reelsTab": "Reels",
+        "postsTab": "Gönderiler",
+        "reels": {
+            "kineticTypo": "Kinetik Tipografi Reels",
+            "transitionsFx": "Geçiş & Efektler Reels",
+            "logoBrand": "Logo & Marka Reels"
+        }
     },
     "contact": {
         "title": "HAYDİ BİRLİKTE TASARLAYALIM",
         "subtitle": "Aklında bir proje mi var?",
         "email": "work@ofbozkurt.com",
-        "copyright": "© 2026 Ömer Faruk Bozkurt. Tüm hakları saklıdır."
-    },
-    "footer": {
-        "rights": "Tüm hakları saklıdır.",
-        "designed": "Tasarım",
         "copyright": "© 2026 Ömer Faruk Bozkurt. Tüm hakları saklıdır."
     },
     "caseStudy": {
@@ -188,12 +211,6 @@
         "role": "Rol",
         "deliverables": "Teslim Edilenler",
         "toolkit": "Araçlar",
-        "visualIdentity": "Görsel Kimlik",
-        "brandMark": "Marka İşareti",
-        "colorPalette": "Renk Paleti",
-        "typography": "Tipografi",
-        "gallery": "Galeri",
-        "featured": "Öne Çıkan",
         "posts": "Gönderiler",
         "stories": "Hikayeler"
     },
@@ -204,7 +221,7 @@
             "category": "Sosyal Medya - Marka Kimliği",
             "role": "Görsel İçerik Tasarım",
             "deliverables": "Logo, Sosyal Medya Tasarımları",
-            "description": "Markanın dijital dünyadaki sesini güçlendiren stratejik görsel kimlik inşası. Hedef kitleyle etkileşimi artıran profesyonel sosyal medya tasarımıları"
+            "description": "Markanın dijital dünyadaki sesini güçlendiren stratejik görsel kimlik inşası. Hedef kitleyle etkileşimi artıran profesyonel sosyal medya tasarımları."
         },
         "googleyorumlar": {
             "title": "Google Yorumlar",

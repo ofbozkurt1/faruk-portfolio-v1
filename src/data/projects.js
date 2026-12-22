@@ -1,176 +1,93 @@
 ﻿/**
- * Projects Data - The "No-CMS" Local Database
- * Single source of truth for all project metadata.
+ * Projects Data - Local Database
+ * Single source of truth for project metadata.
  */
 
-const PROJECT_DATA = [
+export const PROJECTS = [
     {
-        id: "novastra",
-        title: "Novastra",
-        brandColor: "#9333EA",
-        category: "Branding",
-        year: "2024",
-        role: "Visual Design",
-        deliverables: "Logo, Brand Kit",
+        id: 'novastra',
+        title: 'Novastra',
+        brandColor: '#9333EA',
+        category: 'Branding',
+        year: '2024',
+        role: 'Visual Design',
+        deliverables: 'Logo, Brand Kit',
         postCount: 12,
-        longPostCount: 0,
         storyCount: 8,
-        description: "Premium brand identity design with a focus on minimalist luxury aesthetics. Complete visual system including logo, typography, and brand guidelines.",
-        credits: "Art Direction: Faruk",
-        techStack: ["illustrator", "photoshop"],
-        client: "Novastra Media",
-        identity: {
-            colors: [
-                { code: "#9333EA", name: "Royal Purple" },
-                { code: "#1F1B24", name: "Deep Noir" },
-                { code: "#F2F2F2", name: "Cloud White" },
-                { code: "#C084FC", name: "Lavender" }
-            ],
-            fontFamily: "Montserrat",
-            fontStyle: "Modern Sans Serif"
-        }
+        description: 'Premium brand identity design with a focus on minimalist luxury aesthetics. Complete visual system including logo, typography, and brand guidelines.',
+        techStack: ['illustrator', 'photoshop'],
+        client: 'Novastra Media',
     },
     {
-        id: "googleyorumlar",
-        title: "Google Yorumlar",
-        brandColor: "#4285F4",
-        category: "Social Media",
-        year: "2024",
-        role: "Content Design",
-        deliverables: "Posts, Templates",
+        id: 'googleyorumlar',
+        title: 'Google Yorumlar',
+        brandColor: '#4285F4',
+        category: 'Social Media',
+        year: '2024',
+        role: 'Content Design',
+        deliverables: 'Posts, Templates',
         postCount: 10,
-        longPostCount: 0,
         storyCount: 4,
-        description: "Social media campaign design for Google reviews engagement. Dynamic motion graphics and eye-catching visual content optimized for multiple platforms.",
-        credits: "Design & Motion: Faruk",
-        techStack: ["photoshop", "illustrator"],
-        client: "Çeşitli Müşteriler",
-        identity: {
-            colors: [
-                { code: "#4285F4", name: "Google Blue" },
-                { code: "#34A853", name: "Google Green" },
-                { code: "#FBBC05", name: "Google Yellow" },
-                { code: "#EA4335", name: "Google Red" }
-            ],
-            fontFamily: "Roboto",
-            fontStyle: "Google Sans"
-        }
+        description: 'Social media campaign design for Google reviews engagement. Dynamic motion graphics and eye-catching visual content optimized for multiple platforms.',
+        techStack: ['photoshop', 'illustrator'],
+        client: 'Çeşitli Müşteriler',
     },
     {
-        id: "adananapoli",
-        title: "Adana Napoli",
-        brandColor: "#E53935",
-        category: "Social Media",
-        year: "2024",
-        role: "Social Design",
-        deliverables: "Posts, Stories",
+        id: 'adananapoli',
+        title: 'Adana Napoli',
+        brandColor: '#E53935',
+        category: 'Social Media',
+        year: '2024',
+        role: 'Social Design',
+        deliverables: 'Posts, Stories',
         stackFormat: 'story',
         postCount: 2,
-        longPostCount: 0,
         storyCount: 5,
-        description: "Social media content design for Adana Napoli restaurant. Eye-catching posts and engaging story content for Instagram presence.",
-        credits: "Design: Faruk",
-        techStack: ["photoshop", "illustrator"],
-        client: "Adana Napoli Restaurant",
-        identity: {
-            colors: [
-                { code: "#E53935", name: "Napoli Red" },
-                { code: "#1A1A1A", name: "Carbon Black" },
-                { code: "#FFFFFF", name: "Pure White" },
-                { code: "#FFD54F", name: "Golden" }
-            ],
-            fontFamily: "Playfair Display",
-            fontStyle: "Elegant Serif"
-        }
+        description: 'Social media content design for Adana Napoli restaurant. Eye-catching posts and engaging story content for Instagram presence.',
+        techStack: ['photoshop', 'illustrator'],
+        client: 'Adana Napoli Restaurant',
     },
     {
-        id: "vivacar",
-        title: "Viva Rent A Car",
-        brandColor: "#0EA5E9",
-        category: "Social Media",
-        year: "2024",
-        role: "Social Design",
-        deliverables: "Posts",
+        id: 'vivacar',
+        title: 'Viva Rent A Car',
+        brandColor: '#0EA5E9',
+        category: 'Social Media',
+        year: '2024',
+        role: 'Social Design',
+        deliverables: 'Posts',
         postCount: 3,
-        longPostCount: 0,
         storyCount: 0,
-        description: "Social media design work for Viva Rent A Car. Premium, trustworthy and conversion-focused automotive campaign visuals.",
-        credits: "Design: Faruk",
-        techStack: ["photoshop", "illustrator"],
-        client: "Viva Rent A Car",
-        identity: {
-            colors: [
-                { code: "#0EA5E9", name: "Sky Blue" },
-                { code: "#0B1220", name: "Midnight" },
-                { code: "#F2F2F2", name: "Off White" },
-                { code: "#1E293B", name: "Slate" }
-            ],
-            fontFamily: "Inter",
-            fontStyle: "Modern Sans"
-        }
+        description: 'Social media design work for Viva Rent A Car. Premium, trustworthy and conversion-focused automotive campaign visuals.',
+        techStack: ['photoshop', 'illustrator'],
+        client: 'Viva Rent A Car',
     },
     {
-        id: "hacıhakkıusta",
-        title: "Hacı Hakkı Usta",
-        brandColor: "#C17F59",
-        category: "Social Media",
-        year: "2024",
-        role: "Social Design",
-        deliverables: "Posts, Stories",
+        id: 'hacıhakkıusta',
+        title: 'Hacı Hakkı Usta',
+        brandColor: '#C17F59',
+        category: 'Social Media',
+        year: '2024',
+        role: 'Social Design',
+        deliverables: 'Posts, Stories',
         stackFormat: 'hybrid',
         postCount: 5,
-        longPostCount: 0,
         storyCount: 3,
-        description: "Traditional Turkish restaurant social media presence. Authentic food photography and engaging content design.",
-        credits: "Design: Faruk",
-        techStack: ["photoshop", "illustrator"],
-        client: "Hacı Hakkı Usta",
-        identity: {
-            colors: [
-                { code: "#C17F59", name: "Terracotta" },
-                { code: "#2D1F1A", name: "Dark Wood" },
-                { code: "#F5E6D3", name: "Cream" },
-                { code: "#8B4513", name: "Saddle Brown" }
-            ],
-            fontFamily: "Lora",
-            fontStyle: "Traditional Serif"
-        }
+        description: 'Traditional Turkish restaurant social media presence. Authentic food photography and engaging content design.',
+        techStack: ['photoshop', 'illustrator'],
+        client: 'Hacı Hakkı Usta',
     },
     {
-        id: "luna-mobilya",
-        title: "Luna Mobilya",
-        brandColor: "#8B6F47",
-        category: "Social Media",
-        year: "2025",
-        role: "Social Design",
-        deliverables: "Posts",
+        id: 'luna-mobilya',
+        title: 'Luna Mobilya',
+        brandColor: '#8B6F47',
+        category: 'Social Media',
+        year: '2025',
+        role: 'Social Design',
+        deliverables: 'Posts',
         postCount: 9,
-        longPostCount: 0,
         storyCount: 0,
-        description: "Furniture-focused social media visuals for Luna Mobilya. Warm, elegant and product-led creatives designed for digital showcase use.",
-        credits: "Design: Faruk",
-        techStack: ["photoshop", "illustrator"],
-        client: "Luna Mobilya",
-        identity: {
-            colors: [
-                { code: "#8B6F47", name: "Warm Wood" },
-                { code: "#2B2118", name: "Dark Walnut" },
-                { code: "#F4E7D3", name: "Soft Cream" },
-                { code: "#C8A86A", name: "Muted Gold" }
-            ],
-            fontFamily: "Inter",
-            fontStyle: "Elegant Sans"
-        }
-    }
+        description: 'Furniture-focused social media visuals for Luna Mobilya. Warm, elegant and product-led creatives designed for digital showcase use.',
+        techStack: ['photoshop', 'illustrator'],
+        client: 'Luna Mobilya',
+    },
 ]
-
-export const PROJECTS = PROJECT_DATA
-
-/**
- * Get a single project by ID
- * @param {string} id - Project ID
- * @returns {Object|undefined} Project data or undefined if not found
- */
-export function getProjectById(id) {
-    return PROJECTS.find(project => project.id === id)
-}
