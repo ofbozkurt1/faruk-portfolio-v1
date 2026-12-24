@@ -146,15 +146,15 @@ const ProjectCard = memo(function ProjectCard({
 
                         const baseYValues = isMobileViewport ? [0, 0, 0, 0, 0] : [0, 10, 20, 30, 40]
                         const hoverYValues = isMobileViewport ? [0, 0, 0, 0, 0] : [0, -10, -20, -30, -40]
-                        const baseY = baseYValues[orderIndex] || 50
-                        const hoverY = hoverYValues[orderIndex] || -50
+                        const baseY = isMobileViewport ? 0 : (baseYValues[orderIndex] || 50)
+                        const hoverY = isMobileViewport ? 0 : (hoverYValues[orderIndex] || -50)
 
                         const isVisibleMobile = isMobileViewport ? orderIndex < 2 : true
 
                         return (
                             <div
                                 key={src}
-                                className="absolute rounded-lg overflow-hidden shadow-xl select-none"
+                                className={cn('absolute overflow-hidden select-none', !isMobileViewport && 'rounded-lg shadow-xl')}
                                 style={{
                                     display: isVisibleMobile ? 'block' : 'none',
                                     aspectRatio: !isMobileViewport && stackFormat === 'hybrid' ? cardAspect : undefined,
