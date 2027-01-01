@@ -93,10 +93,10 @@
             "social": "& Sosyal"
         },
         "items": {
-            "1": { "title": "Kurgu & Ritim", "sub": "Video Edit 01" },
-            "2": { "title": "Renk & Duygu", "sub": "Video Edit 02" },
-            "3": { "title": "Reels & İçerik", "sub": "Video Edit 03" },
-            "4": { "title": "Tanıtım & Hikaye", "sub": "Video Edit 04" }
+            "1": { "title": "Emor Media", "sub": "Video Edit 01" },
+            "2": { "title": "Kurgu & Ritim", "sub": "Video Edit 02" },
+            "3": { "title": "Renk & Duygu", "sub": "Video Edit 03" },
+            "4": { "title": "Reels & İçerik", "sub": "Video Edit 04" }
         }
     },
     "skills": {

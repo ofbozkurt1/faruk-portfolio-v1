@@ -93,10 +93,10 @@
             "social": "& Social"
         },
         "items": {
-            "1": { "title": "Pacing & Rhythm", "sub": "Video Edit 01" },
-            "2": { "title": "Color & Mood", "sub": "Video Edit 02" },
-            "3": { "title": "Reels & Content", "sub": "Video Edit 03" },
-            "4": { "title": "Promo & Story", "sub": "Video Edit 04" }
+            "1": { "title": "Emor Media", "sub": "Video Edit 01" },
+            "2": { "title": "Pacing & Rhythm", "sub": "Video Edit 02" },
+            "3": { "title": "Color & Mood", "sub": "Video Edit 03" },
+            "4": { "title": "Reels & Content", "sub": "Video Edit 04" }
         }
     },
     "skills": {

@@ -190,7 +190,7 @@ async function buildManifest() {
             ['Video-Edit-1.webm', 'videos/video-edits/edit-01'],
             ['Video-Edit-2.webm', 'videos/video-edits/edit-02'],
             ['Video-Edit-3.webm', 'videos/video-edits/edit-03'],
-            ['Video-Edit-4.webm', 'videos/video-edits/edit-04'],
+            ['Emor Media Reels 4K.mp4', 'videos/video-edits/emor-media'],
         ]
         for (const [srcName, outBase] of motionMap) {
             const file = findExact(files, srcName, 'Videolar')

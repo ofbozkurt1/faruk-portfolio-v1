@@ -229,31 +229,31 @@ export const MOTION_POSTER_VIDEOS = [
 export const VIDEO_EDIT_VIDEOS = [
     {
         id: 1,
-        title: 'Kurgu & Ritim',
+        title: 'Emor Media',
         sub: 'Video Edit 01',
+        tag: 'Reels & Kurgu',
+        ...getVideoAsset('videos/video-edits/emor-media'),
+    },
+    {
+        id: 2,
+        title: 'Kurgu & Ritim',
+        sub: 'Video Edit 02',
         tag: 'Dinamik Kesim',
         ...getVideoAsset('videos/video-edits/edit-01'),
     },
     {
-        id: 2,
+        id: 3,
         title: 'Renk & Duygu',
-        sub: 'Video Edit 02',
+        sub: 'Video Edit 03',
         tag: 'Color Grading',
         ...getVideoAsset('videos/video-edits/edit-02'),
     },
     {
-        id: 3,
+        id: 4,
         title: 'Reels & İçerik',
-        sub: 'Video Edit 03',
+        sub: 'Video Edit 04',
         tag: 'Sosyal Medya',
         ...getVideoAsset('videos/video-edits/edit-03'),
-    },
-    {
-        id: 4,
-        title: 'Tanıtım & Hikaye',
-        sub: 'Video Edit 04',
-        tag: 'Ticari Kurgu',
-        ...getVideoAsset('videos/video-edits/edit-04'),
     },
 ]
 
